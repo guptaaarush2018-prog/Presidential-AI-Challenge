@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimension Mirror</title>
+    <style>
+        /* CSS Reset & Variables */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-overlay: rgba(0, 0, 0, 0.5);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #555;
+            --accent: #ffffff;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Background - Replace URL with your image */
+        .bg-image {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            transform: scale(1.1);
+        }
+
+        /* Main Wrapper */
+        #wrapper {
+            text-align: center;
+            color: white;
+            transition: opacity 0.5s ease;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid white;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            border: 1px solid white;
+            border-radius: 4px;
+        }
+
+        nav ul li {
+            border-right: 1px solid white;
+        }
+
+        nav ul li:last-child { border-right: none; }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 30px;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Content Cards (Modals) */
+        .article-card {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 700px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 40px;
+            border-radius: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 10;
+        }
+
+        .article-card.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+        /* Blur Effect on Background when card is open */
+        .blur #wrapper { filter: blur(5px); opacity: 0.5; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+
+    <div id="wrapper">
+        <header>
+            <h1>Dimension</h1>
+            <p>A fully responsive site template designed by HTML5 UP.</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#intro" onclick="openTab('intro')">Intro</a></li>
+                <li><a href="#work" onclick="openTab('work')">Work</a></li>
+                <li><a href="#about" onclick="openTab('about')">About</a></li>
+                <li><a href="#contact" onclick="openTab('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <article id="intro" class="article-card">
+        <span class="close-btn" onclick="closeTabs()">&times;</span>
+        <h2>Intro</h2>
+        <hr><br>
+        <p>Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper.</p>
+    </article>
+
+    <article id="work" class="article-card">
+        <span class="close-btn" onclick="closeTabs()">&times;</span>
+        <h2>Work</h2>
+        <hr><br>
+        <p>Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat. </p>
+    </article>
+
+    <script>
+        function openTab(id) {
+            closeTabs();
+            document.getElementById(id).classList.add('active');
+            document.body.classList.add('blur');
+        }
+
+        function closeTabs() {
+            const cards = document.querySelectorAll('.article-card');
+            cards.forEach(card => card.classList.remove('active'));
+            document.body.classList.remove('blur');
+        }
+    </script>
+
+</body>
+</html>
