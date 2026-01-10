@@ -163,11 +163,319 @@
         @media (max-width: 480px) {
             .button-grid { grid-template-columns: 1fr; }
         }
+
+        /* Settings Button & Menu */
+        .settings-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .settings-button {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .settings-button:hover {
+            background: white;
+            transform: rotate(90deg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .settings-button:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .settings-menu {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .settings-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .settings-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 8px 0;
+        }
+
+        .settings-menu li {
+            margin: 0;
+        }
+
+        .settings-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+            border: none;
+        }
+
+        .settings-menu a:hover {
+            background: #f5f5f5;
+        }
+
+        .settings-menu a:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            background: #f5f5f5;
+        }
+
+        .settings-menu li:first-child a {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .settings-menu li:last-child a {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .settings-menu hr {
+            margin: 8px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Settings Modals */
+        .settings-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 200;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .settings-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .settings-modal h3 {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .setting-item {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+
+        .setting-item label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .setting-item p {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(26px);
+        }
+
+        /* Select Dropdown */
+        .setting-select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .setting-select:focus {
+            outline: 2px solid var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            --bg-overlay: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(40, 40, 40, 0.95);
+            --text-color: #e0e0e0;
+            --border-color: #555;
+        }
+
+        body.dark-mode .bg-image {
+            filter: brightness(0.7);
+        }
+
+        body.dark-mode .settings-button {
+            background: rgba(40, 40, 40, 0.9);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .settings-button:hover {
+            background: rgba(60, 60, 60, 0.95);
+        }
+
+        body.dark-mode .settings-menu {
+            background: #2a2a2a;
+        }
+
+        body.dark-mode .settings-menu a:hover,
+        body.dark-mode .settings-menu a:focus {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .setting-item {
+            background: #333;
+        }
+
+        body.dark-mode .setting-select {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .explore-btn {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .explore-btn:hover {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .search-bar {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        /* Font Size Classes */
+        body.font-small {
+            font-size: 14px;
+        }
+
+        body.font-medium {
+            font-size: 16px;
+        }
+
+        body.font-large {
+            font-size: 18px;
+        }
+
+        body.font-extra-large {
+            font-size: 20px;
+        }
     </style>
 </head>
 <body>
 
     <div class="bg-image"></div>
+
+    <!-- Settings Button & Menu -->
+    <div class="settings-container">
+        <button
+            class="settings-button"
+            id="settingsButton"
+            aria-label="Settings menu"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="settingsMenu">
+            ⚙️
+        </button>
+        <nav class="settings-menu" id="settingsMenu" role="menu" aria-label="Settings options">
+            <ul>
+                <li role="none">
+                    <a href="#preferences" role="menuitem" tabindex="-1">Preferences</a>
+                </li>
+                <li role="none">
+                    <a href="#theme" role="menuitem" tabindex="-1">Theme</a>
+                </li>
+                <li role="none">
+                    <a href="#notifications" role="menuitem" tabindex="-1">Notifications</a>
+                </li>
+                <li role="none"><hr></li>
+                <li role="none">
+                    <a href="#account" role="menuitem" tabindex="-1">Account</a>
+                </li>
+                <li role="none">
+                    <a href="#help" role="menuitem" tabindex="-1">Help</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
 
     <div id="wrapper">
         <header>
@@ -217,6 +525,159 @@
         <p>Get in touch with the Stratosphere team.</p>
     </article>
 
+    <!-- Settings Modals -->
+    <div id="preferencesModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('preferencesModal')">&times;</span>
+        <h3>Preferences</h3>
+
+        <div class="setting-item">
+            <label>
+                <span>Language</span>
+            </label>
+            <select class="setting-select" id="languageSelect" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="zh">Chinese</option>
+            </select>
+            <p>Choose your preferred language</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Font Size</span>
+            </label>
+            <select class="setting-select" id="fontSizeSelect" aria-label="Select font size">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+                <option value="extra-large">Extra Large</option>
+            </select>
+            <p>Adjust text size for better readability</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Auto-save Progress</span>
+                <div class="toggle-switch" id="autosaveToggle" role="switch" aria-checked="true" tabindex="0"></div>
+            </label>
+            <p>Automatically save your learning progress</p>
+        </div>
+    </div>
+
+    <div id="themeModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('themeModal')">&times;</span>
+        <h3>Theme Settings</h3>
+
+        <div class="setting-item">
+            <label>
+                <span>Dark Mode</span>
+                <div class="toggle-switch" id="darkModeToggle" role="switch" aria-checked="false" tabindex="0"></div>
+            </label>
+            <p>Switch between light and dark theme</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Color Scheme</span>
+            </label>
+            <select class="setting-select" id="colorSchemeSelect" aria-label="Select color scheme">
+                <option value="blue">Blue (Default)</option>
+                <option value="green">Green</option>
+                <option value="purple">Purple</option>
+                <option value="orange">Orange</option>
+            </select>
+            <p>Choose your accent color</p>
+        </div>
+    </div>
+
+    <div id="notificationsModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('notificationsModal')">&times;</span>
+        <h3>Notification Settings</h3>
+
+        <div class="setting-item">
+            <label>
+                <span>Enable Notifications</span>
+                <div class="toggle-switch active" id="notificationsToggle" role="switch" aria-checked="true" tabindex="0"></div>
+            </label>
+            <p>Receive updates and reminders</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Study Reminders</span>
+                <div class="toggle-switch active" id="studyRemindersToggle" role="switch" aria-checked="true" tabindex="0"></div>
+            </label>
+            <p>Get reminded about your study schedule</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Email Notifications</span>
+                <div class="toggle-switch" id="emailToggle" role="switch" aria-checked="false" tabindex="0"></div>
+            </label>
+            <p>Receive notifications via email</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Sound Alerts</span>
+                <div class="toggle-switch active" id="soundToggle" role="switch" aria-checked="true" tabindex="0"></div>
+            </label>
+            <p>Play sound for notifications</p>
+        </div>
+    </div>
+
+    <div id="accountModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('accountModal')">&times;</span>
+        <h3>Account Information</h3>
+
+        <div class="setting-item">
+            <p><strong>Username:</strong> Student User</p>
+            <p><strong>Email:</strong> student@stratosphere.edu</p>
+            <p><strong>Member Since:</strong> January 2026</p>
+            <p><strong>Account Type:</strong> Premium</p>
+        </div>
+
+        <div class="setting-item">
+            <label>
+                <span>Privacy Mode</span>
+                <div class="toggle-switch" id="privacyToggle" role="switch" aria-checked="false" tabindex="0"></div>
+            </label>
+            <p>Hide your activity from other users</p>
+        </div>
+    </div>
+
+    <div id="helpModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('helpModal')">&times;</span>
+        <h3>Help & Support</h3>
+
+        <div class="setting-item">
+            <h4>Getting Started</h4>
+            <p>Welcome to Stratosphere! Use the navigation menu to explore different features like homework help, career planning, and study resources.</p>
+        </div>
+
+        <div class="setting-item">
+            <h4>Keyboard Shortcuts</h4>
+            <p><strong>ESC:</strong> Close modals and menus</p>
+            <p><strong>Tab:</strong> Navigate between elements</p>
+            <p><strong>Arrow Keys:</strong> Navigate dropdown menus</p>
+        </div>
+
+        <div class="setting-item">
+            <h4>Contact Support</h4>
+            <p>Email: support@stratosphere.edu</p>
+            <p>Phone: 1-800-STRATO-1</p>
+            <p>Hours: Mon-Fri 9AM-5PM EST</p>
+        </div>
+
+        <div class="setting-item">
+            <h4>Documentation</h4>
+            <p>Visit our <a href="#" style="color: var(--accent);">online documentation</a> for detailed guides and tutorials.</p>
+        </div>
+    </div>
+
     <script>
         function openTab(id) {
             closeTabs();
@@ -229,10 +690,306 @@
             cards.forEach(card => card.classList.remove('active'));
             document.body.classList.remove('blur');
         }
-        
-        // Close on Esc key
+
+        // Settings Menu Functionality
+        const settingsButton = document.getElementById('settingsButton');
+        const settingsMenu = document.getElementById('settingsMenu');
+        const menuItems = settingsMenu.querySelectorAll('a[role="menuitem"]');
+        let currentFocusIndex = -1;
+
+        function toggleSettingsMenu() {
+            const isOpen = settingsMenu.classList.contains('active');
+
+            if (isOpen) {
+                closeSettingsMenu();
+            } else {
+                openSettingsMenu();
+            }
+        }
+
+        function openSettingsMenu() {
+            settingsMenu.classList.add('active');
+            settingsButton.setAttribute('aria-expanded', 'true');
+            currentFocusIndex = 0;
+            menuItems[0].tabIndex = 0;
+            menuItems[0].focus();
+        }
+
+        function closeSettingsMenu() {
+            settingsMenu.classList.remove('active');
+            settingsButton.setAttribute('aria-expanded', 'false');
+            menuItems.forEach(item => item.tabIndex = -1);
+            currentFocusIndex = -1;
+        }
+
+        // Click button to toggle menu
+        settingsButton.addEventListener('click', toggleSettingsMenu);
+
+        // Keyboard navigation for settings button
+        settingsButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleSettingsMenu();
+            }
+        });
+
+        // Keyboard navigation within menu
+        settingsMenu.addEventListener('keydown', (e) => {
+            const isOpen = settingsMenu.classList.contains('active');
+            if (!isOpen) return;
+
+            switch(e.key) {
+                case 'Escape':
+                    e.preventDefault();
+                    closeSettingsMenu();
+                    settingsButton.focus();
+                    break;
+
+                case 'ArrowDown':
+                    e.preventDefault();
+                    currentFocusIndex = (currentFocusIndex + 1) % menuItems.length;
+                    menuItems[currentFocusIndex].focus();
+                    break;
+
+                case 'ArrowUp':
+                    e.preventDefault();
+                    currentFocusIndex = (currentFocusIndex - 1 + menuItems.length) % menuItems.length;
+                    menuItems[currentFocusIndex].focus();
+                    break;
+
+                case 'Home':
+                    e.preventDefault();
+                    currentFocusIndex = 0;
+                    menuItems[0].focus();
+                    break;
+
+                case 'End':
+                    e.preventDefault();
+                    currentFocusIndex = menuItems.length - 1;
+                    menuItems[currentFocusIndex].focus();
+                    break;
+
+                case 'Tab':
+                    e.preventDefault();
+                    closeSettingsMenu();
+                    settingsButton.focus();
+                    break;
+            }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const isClickInside = settingsButton.contains(e.target) || settingsMenu.contains(e.target);
+            if (!isClickInside && settingsMenu.classList.contains('active')) {
+                closeSettingsMenu();
+            }
+        });
+
+        // Handle menu item clicks
+        menuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const text = item.textContent.trim();
+                closeSettingsMenu();
+
+                // Open corresponding modal based on menu item
+                switch(text) {
+                    case 'Preferences':
+                        openSettingsModal('preferencesModal');
+                        break;
+                    case 'Theme':
+                        openSettingsModal('themeModal');
+                        break;
+                    case 'Notifications':
+                        openSettingsModal('notificationsModal');
+                        break;
+                    case 'Account':
+                        openSettingsModal('accountModal');
+                        break;
+                    case 'Help':
+                        openSettingsModal('helpModal');
+                        break;
+                }
+            });
+        });
+
+        // Settings Modal Functions
+        function openSettingsModal(modalId) {
+            closeTabs(); // Close any open tabs first
+            document.getElementById(modalId).classList.add('active');
+            document.body.classList.add('blur');
+        }
+
+        function closeSettingsModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.classList.remove('blur');
+        }
+
+        // Toggle Switch Functionality
+        function setupToggle(toggleId, callback) {
+            const toggle = document.getElementById(toggleId);
+            if (!toggle) return;
+
+            toggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const isActive = this.classList.contains('active');
+                this.setAttribute('aria-checked', isActive);
+                if (callback) callback(isActive);
+            });
+
+            // Keyboard support
+            toggle.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        }
+
+        // Dark Mode Toggle
+        setupToggle('darkModeToggle', function(isActive) {
+            if (isActive) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // Load saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                darkModeToggle.classList.add('active');
+                darkModeToggle.setAttribute('aria-checked', 'true');
+            }
+        }
+
+        // Autosave Toggle
+        setupToggle('autosaveToggle', function(isActive) {
+            localStorage.setItem('autosave', isActive ? 'enabled' : 'disabled');
+            console.log('Autosave:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Notifications Toggle
+        setupToggle('notificationsToggle', function(isActive) {
+            localStorage.setItem('notifications', isActive ? 'enabled' : 'disabled');
+            console.log('Notifications:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Study Reminders Toggle
+        setupToggle('studyRemindersToggle', function(isActive) {
+            localStorage.setItem('studyReminders', isActive ? 'enabled' : 'disabled');
+            console.log('Study Reminders:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Email Toggle
+        setupToggle('emailToggle', function(isActive) {
+            localStorage.setItem('emailNotifications', isActive ? 'enabled' : 'disabled');
+            console.log('Email Notifications:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Sound Toggle
+        setupToggle('soundToggle', function(isActive) {
+            localStorage.setItem('soundAlerts', isActive ? 'enabled' : 'disabled');
+            console.log('Sound Alerts:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Privacy Toggle
+        setupToggle('privacyToggle', function(isActive) {
+            localStorage.setItem('privacyMode', isActive ? 'enabled' : 'disabled');
+            console.log('Privacy Mode:', isActive ? 'enabled' : 'disabled');
+        });
+
+        // Language Select
+        const languageSelect = document.getElementById('languageSelect');
+        if (languageSelect) {
+            languageSelect.addEventListener('change', function() {
+                localStorage.setItem('language', this.value);
+                console.log('Language changed to:', this.value);
+            });
+            // Load saved language
+            const savedLanguage = localStorage.getItem('language');
+            if (savedLanguage) languageSelect.value = savedLanguage;
+        }
+
+        // Font Size Select
+        const fontSizeSelect = document.getElementById('fontSizeSelect');
+        if (fontSizeSelect) {
+            fontSizeSelect.addEventListener('change', function() {
+                const size = this.value;
+                document.body.classList.remove('font-small', 'font-medium', 'font-large', 'font-extra-large');
+                document.body.classList.add('font-' + size);
+                localStorage.setItem('fontSize', size);
+            });
+            // Load saved font size
+            const savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                fontSizeSelect.value = savedFontSize;
+                document.body.classList.add('font-' + savedFontSize);
+            }
+        }
+
+        // Color Scheme Select
+        const colorSchemeSelect = document.getElementById('colorSchemeSelect');
+        if (colorSchemeSelect) {
+            colorSchemeSelect.addEventListener('change', function() {
+                const colors = {
+                    'blue': '#4a90e2',
+                    'green': '#4caf50',
+                    'purple': '#9c27b0',
+                    'orange': '#ff9800'
+                };
+                document.documentElement.style.setProperty('--accent', colors[this.value]);
+                localStorage.setItem('colorScheme', this.value);
+            });
+            // Load saved color scheme
+            const savedColorScheme = localStorage.getItem('colorScheme');
+            if (savedColorScheme) {
+                colorSchemeSelect.value = savedColorScheme;
+                const colors = {
+                    'blue': '#4a90e2',
+                    'green': '#4caf50',
+                    'purple': '#9c27b0',
+                    'orange': '#ff9800'
+                };
+                document.documentElement.style.setProperty('--accent', colors[savedColorScheme]);
+            }
+        }
+
+        // Close on Esc key (for content cards and modals)
         document.addEventListener('keydown', (e) => {
-            if (e.key === "Escape") closeTabs();
+            if (e.key === "Escape") {
+                // Close settings modals
+                const settingsModals = document.querySelectorAll('.settings-modal.active');
+                if (settingsModals.length > 0) {
+                    settingsModals.forEach(modal => {
+                        modal.classList.remove('active');
+                    });
+                    document.body.classList.remove('blur');
+                    return;
+                }
+
+                closeTabs();
+                // Also close settings menu if open
+                if (settingsMenu.classList.contains('active')) {
+                    closeSettingsMenu();
+                    settingsButton.focus();
+                }
+            }
+        });
+
+        // Close settings modals when clicking outside
+        document.addEventListener('click', (e) => {
+            const settingsModals = document.querySelectorAll('.settings-modal.active');
+            settingsModals.forEach(modal => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.classList.remove('blur');
+                }
+            });
         });
     </script>
 
