@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dimension Mirror</title>
+    <title>Stratosphere</title>
     <style>
         /* CSS Reset & Variables */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -11,7 +11,8 @@
             --bg-overlay: rgba(0, 0, 0, 0.5);
             --card-bg: rgba(255, 255, 255, 0.95);
             --text-color: #555;
-            --accent: #ffffff;
+            --accent: #4a90e2; /* Added a subtle accent color */
+            --border-color: #ddd;
         }
 
         body, html {
@@ -23,7 +24,7 @@
             justify-content: center;
         }
 
-        /* Background - Replace URL with your image */
+        /* Background */
         .bg-image {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -59,10 +60,7 @@
             border-radius: 4px;
         }
 
-        nav ul li {
-            border-right: 1px solid white;
-        }
-
+        nav ul li { border-right: 1px solid white; }
         nav ul li:last-child { border-right: none; }
 
         nav ul li a {
@@ -76,17 +74,17 @@
             transition: background 0.3s;
         }
 
-        nav ul li a:hover {
-            background: rgba(255,255,255,0.2);
-        }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
 
-        /* Content Cards (Modals) */
+        /* Content Cards */
         .article-card {
             position: fixed;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%) scale(0.9);
             width: 90%;
             max-width: 700px;
+            max-height: 85vh; /* Keep it scrollable if content is long */
+            overflow-y: auto;
             background: var(--card-bg);
             color: var(--text-color);
             padding: 40px;
@@ -111,8 +109,60 @@
             color: #ccc;
         }
 
-        /* Blur Effect on Background when card is open */
+        /* --- Explore Section Elements --- */
+        .search-container {
+            margin: 20px 0;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns */
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .explore-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explore-btn:hover {
+            background: #f8f8f8;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Blur Effect */
         .blur #wrapper { filter: blur(5px); opacity: 0.5; pointer-events: none; }
+
+        /* Mobile adjustment for grid */
+        @media (max-width: 480px) {
+            .button-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -121,31 +171,50 @@
 
     <div id="wrapper">
         <header>
-            <h1>Dimension</h1>
-            <p>A fully responsive site template designed by HTML5 UP.</p>
+            <h1>Stratosphere</h1>
+            <p>Experience higher level learning</p>
         </header>
         <nav>
             <ul>
-                <li><a href="#intro" onclick="openTab('intro')">Intro</a></li>
-                <li><a href="#work" onclick="openTab('work')">Work</a></li>
                 <li><a href="#about" onclick="openTab('about')">About</a></li>
+                <li><a href="#Explore" onclick="openTab('Explore')">Explore</a></li>
                 <li><a href="#contact" onclick="openTab('contact')">Contact</a></li>
             </ul>
         </nav>
     </div>
 
-    <article id="intro" class="article-card">
+    <article id="about" class="article-card">
         <span class="close-btn" onclick="closeTabs()">&times;</span>
-        <h2>Intro</h2>
+        <h2>About</h2>
         <hr><br>
-        <p>Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper.</p>
+        <p>This is a website created to assist students throughout their academic career by assisting with career planning, homework and concept help, and many more features. Explore all features in the explore category.</p>
     </article>
 
-    <article id="work" class="article-card">
+    <article id="Explore" class="article-card">
         <span class="close-btn" onclick="closeTabs()">&times;</span>
-        <h2>Work</h2>
+        <h2>Explore</h2>
         <hr><br>
-        <p>Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat. </p>
+        <p>Hello! What would you like to learn today?</p>
+        
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search for subjects, topics, or career paths...">
+        </div>
+
+        <div class="button-grid">
+            <button class="explore-btn">Homework Helper</button>
+            <button class="explore-btn">Career Roadmap</button>
+            <button class="explore-btn">Concept Explainer</button>
+            <button class="explore-btn">Study Planner</button>
+            <button class="explore-btn">Resource Library</button>
+            <button class="explore-btn">AI Chat Mentor</button>
+        </div>
+    </article>
+
+    <article id="contact" class="article-card">
+        <span class="close-btn" onclick="closeTabs()">&times;</span>
+        <h2>Contact</h2>
+        <hr><br>
+        <p>Get in touch with the Stratosphere team.</p>
     </article>
 
     <script>
@@ -160,6 +229,11 @@
             cards.forEach(card => card.classList.remove('active'));
             document.body.classList.remove('blur');
         }
+        
+        // Close on Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeTabs();
+        });
     </script>
 
 </body>
