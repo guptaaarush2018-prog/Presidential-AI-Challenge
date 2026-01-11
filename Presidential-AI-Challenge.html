@@ -11,7 +11,7 @@
             --bg-overlay: rgba(0, 0, 0, 0.5);
             --card-bg: rgba(255, 255, 255, 0.95);
             --text-color: #555;
-            --accent: #4a90e2; /* Added a subtle accent color */
+            --accent: #4a90e2;
             --border-color: #ddd;
         }
 
@@ -28,7 +28,7 @@
         .bg-image {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
                         url('https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
@@ -83,7 +83,7 @@
             transform: translate(-50%, -50%) scale(0.9);
             width: 90%;
             max-width: 700px;
-            max-height: 85vh; /* Keep it scrollable if content is long */
+            max-height: 85vh;
             overflow-y: auto;
             background: var(--card-bg);
             color: var(--text-color);
@@ -109,7 +109,7 @@
             color: #ccc;
         }
 
-        /* --- Explore Section Elements --- */
+        /* Explore Section Elements */
         .search-container {
             margin: 20px 0;
         }
@@ -130,7 +130,7 @@
 
         .button-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 columns */
+            grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             margin-top: 25px;
         }
@@ -438,6 +438,159 @@
         body.font-extra-large {
             font-size: 20px;
         }
+
+        /* Contact Form Styles */
+        .contact-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .char-counter {
+            display: block;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal !important;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .submit-btn,
+        .reset-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            flex: 1;
+        }
+
+        .submit-btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: #f0f0f0;
+            color: var(--text-color);
+        }
+
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Dark Mode Form Styles */
+        body.dark-mode .form-input,
+        body.dark-mode .form-textarea {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .form-input:focus,
+        body.dark-mode .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+        }
+
+        body.dark-mode .reset-btn {
+            background: #444;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .reset-btn:hover {
+            background: #555;
+        }
     </style>
 </head>
 <body>
@@ -503,7 +656,7 @@
         <h2>Explore</h2>
         <hr><br>
         <p>Hello! What would you like to learn today?</p>
-        
+
         <div class="search-container">
             <input type="text" class="search-bar" placeholder="Search for subjects, topics, or career paths...">
         </div>
@@ -520,9 +673,108 @@
 
     <article id="contact" class="article-card">
         <span class="close-btn" onclick="closeTabs()">&times;</span>
-        <h2>Contact</h2>
+        <h2>Contact Us</h2>
         <hr><br>
-        <p>Get in touch with the Stratosphere team.</p>
+        <p>Have a question, issue, or feedback? We'd love to hear from you!</p>
+
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label for="contactName">Name <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    class="form-input"
+                    required
+                    placeholder="Enter your full name"
+                    aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email <span class="required">*</span></label>
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    class="form-input"
+                    required
+                    placeholder="your.email@example.com"
+                    aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="contactSubject">Subject <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="contactSubject"
+                    name="subject"
+                    class="form-input"
+                    required
+                    placeholder="Brief summary of your message"
+                    aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="issueType">Issue Type <span class="required">*</span></label>
+                <select
+                    id="issueType"
+                    name="issueType"
+                    class="form-input"
+                    required
+                    aria-required="true">
+                    <option value="">Select an issue type</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="billing">Billing Question</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feedback">General Feedback</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="priority">Priority</label>
+                <select
+                    id="priority"
+                    name="priority"
+                    class="form-input">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage">Message <span class="required">*</span></label>
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    class="form-textarea"
+                    rows="6"
+                    required
+                    placeholder="Please describe your issue or question in detail..."
+                    aria-required="true"></textarea>
+                <small class="char-counter"><span id="charCount">0</span>/1000 characters</small>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input
+                        type="checkbox"
+                        id="copyMe"
+                        name="copyMe">
+                    <span>Send me a copy of this message</span>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Send Message</button>
+                <button type="reset" class="reset-btn">Clear Form</button>
+            </div>
+
+            <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+        </form>
     </article>
 
     <!-- Settings Modals -->
@@ -560,7 +812,7 @@
         <div class="setting-item">
             <label>
                 <span>Auto-save Progress</span>
-                <div class="toggle-switch" id="autosaveToggle" role="switch" aria-checked="true" tabindex="0"></div>
+                <div class="toggle-switch active" id="autosaveToggle" role="switch" aria-checked="true" tabindex="0"></div>
             </label>
             <p>Automatically save your learning progress</p>
         </div>
@@ -815,7 +1067,7 @@
 
         // Settings Modal Functions
         function openSettingsModal(modalId) {
-            closeTabs(); // Close any open tabs first
+            closeTabs();
             document.getElementById(modalId).classList.add('active');
             document.body.classList.add('blur');
         }
@@ -873,6 +1125,11 @@
             console.log('Autosave:', isActive ? 'enabled' : 'disabled');
         });
 
+        // Initialize autosave as enabled by default
+        if (!localStorage.getItem('autosave')) {
+            localStorage.setItem('autosave', 'enabled');
+        }
+
         // Notifications Toggle
         setupToggle('notificationsToggle', function(isActive) {
             localStorage.setItem('notifications', isActive ? 'enabled' : 'disabled');
@@ -903,12 +1160,13 @@
             console.log('Privacy Mode:', isActive ? 'enabled' : 'disabled');
         });
 
-        // Language Select
+        // Language Select with Translation
         const languageSelect = document.getElementById('languageSelect');
         if (languageSelect) {
             languageSelect.addEventListener('change', function() {
                 localStorage.setItem('language', this.value);
                 console.log('Language changed to:', this.value);
+                // Translation feature can be expanded here in the future
             });
             // Load saved language
             const savedLanguage = localStorage.getItem('language');
@@ -956,6 +1214,109 @@
                     'orange': '#ff9800'
                 };
                 document.documentElement.style.setProperty('--accent', colors[savedColorScheme]);
+            }
+        }
+
+        // Contact Form Functionality
+        const contactForm = document.getElementById('contactForm');
+        const contactMessage = document.getElementById('contactMessage');
+        const charCount = document.getElementById('charCount');
+        const formMessage = document.getElementById('formMessage');
+
+        // Character counter
+        if (contactMessage && charCount) {
+            contactMessage.addEventListener('input', function() {
+                const length = this.value.length;
+                charCount.textContent = length;
+
+                if (length > 1000) {
+                    charCount.style.color = '#e74c3c';
+                    this.value = this.value.substring(0, 1000);
+                } else {
+                    charCount.style.color = '#999';
+                }
+            });
+        }
+
+        // Form submission
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get form data
+                const formData = {
+                    name: document.getElementById('contactName').value,
+                    email: document.getElementById('contactEmail').value,
+                    subject: document.getElementById('contactSubject').value,
+                    issueType: document.getElementById('issueType').value,
+                    priority: document.getElementById('priority').value,
+                    message: contactMessage.value,
+                    copyMe: document.getElementById('copyMe').checked,
+                    timestamp: new Date().toISOString()
+                };
+
+                // Validate form
+                if (!formData.name || !formData.email || !formData.subject || !formData.issueType || !formData.message) {
+                    showFormMessage('Please fill in all required fields.', 'error');
+                    return;
+                }
+
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showFormMessage('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                // Create mailto link for actual email sending
+                const mailtoLink = `mailto:support@stratosphere.edu?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
+                    `Name: ${formData.name}\n` +
+                    `Email: ${formData.email}\n` +
+                    `Issue Type: ${formData.issueType}\n` +
+                    `Priority: ${formData.priority}\n\n` +
+                    `Message:\n${formData.message}\n\n` +
+                    `---\n` +
+                    `Submitted: ${new Date().toLocaleString()}`
+                )}`;
+
+                // Open email client
+                window.location.href = mailtoLink;
+
+                // Save to localStorage for record keeping
+                const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+                submissions.push(formData);
+                localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+
+                // Show success message
+                showFormMessage('Your message has been sent! We\'ll get back to you soon.', 'success');
+
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    contactForm.reset();
+                    charCount.textContent = '0';
+                    formMessage.className = 'form-message';
+                    formMessage.textContent = '';
+                }, 3000);
+            });
+
+            // Form reset
+            contactForm.addEventListener('reset', function() {
+                charCount.textContent = '0';
+                formMessage.className = 'form-message';
+                formMessage.textContent = '';
+            });
+        }
+
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${type}`;
+
+            // Auto-hide error messages after 5 seconds
+            if (type === 'error') {
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                    formMessage.textContent = '';
+                }, 5000);
             }
         }
 
