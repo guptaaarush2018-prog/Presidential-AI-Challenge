@@ -212,6 +212,73 @@
 
         .search-bar:focus {
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        /* Search Results */
+        .search-results {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            background: #f9f9f9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid var(--accent);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            background: #f0f0f0;
+        }
+
+        .search-result-item h4 {
+            margin: 0 0 5px 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .search-result-item p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .search-highlight {
+            background: rgba(74, 144, 226, 0.2);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        body.dark-mode .search-result-item {
+            background: #333;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .search-result-item:hover {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .search-result-item p {
+            color: #aaa;
         }
 
         .button-grid {
@@ -1042,6 +1109,333 @@
                 flex-direction: column;
             }
         }
+
+        /* Progress Tracker Styles */
+        .progress-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .progress-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            margin: 0 15px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, #667eea 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        body.dark-mode .progress-section {
+            background: #333;
+        }
+
+        body.dark-mode .progress-bar-container {
+            background: #555;
+        }
+
+        /* Study Streak Badge */
+        .streak-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 10px 5px;
+            box-shadow: 0 3px 10px rgba(240, 147, 251, 0.3);
+        }
+
+        /* Achievement Badges */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .achievement-badge {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .achievement-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            filter: grayscale(100%);
+            opacity: 0.5;
+        }
+
+        .achievement-badge.unlocked .achievement-icon {
+            filter: grayscale(0%);
+            opacity: 1;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .achievement-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        body.dark-mode .achievement-badge {
+            background: #333;
+        }
+
+        /* Quick Actions Floating Button */
+        .quick-actions-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .fab-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.7);
+        }
+
+        .fab-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .fab-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fab-menu-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+        }
+
+        .fab-menu-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .fab-menu-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .fab-menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        body.dark-mode .fab-menu {
+            background: #2a2a2a;
+        }
+
+        body.dark-mode .fab-menu-item:hover {
+            background: #3a3a3a;
+        }
+
+        /* Study Timer Modal */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .timer-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .timer-btn.start {
+            background: #4caf50;
+            color: white;
+        }
+
+        .timer-btn.pause {
+            background: #ff9800;
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background: #f44336;
+            color: white;
+        }
+
+        .timer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Notes Section */
+        .notes-container {
+            margin-top: 20px;
+        }
+
+        .note-item {
+            background: #fffacd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ffd700;
+            position: relative;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .note-item .delete-note {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .note-timestamp {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        body.dark-mode .note-item {
+            background: #4a4a2e;
+            color: #e0e0e0;
+        }
+
+        /* Motivational Quote Banner */
+        .quote-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            font-style: italic;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Goal Tracker */
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .goal-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .goal-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .goal-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .goal-text.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        body.dark-mode .goal-item {
+            background: #333;
+        }
     </style>
 </head>
 <body>
@@ -1109,16 +1503,18 @@
         <p>Hello! What would you like to learn today?</p>
 
         <div class="search-container">
-            <input type="text" class="search-bar" placeholder="Search for subjects, topics, or career paths...">
+            <input type="text" id="exploreSearch" class="search-bar" placeholder="Search for subjects, topics, or career paths..." oninput="searchExploreFeatures()" onkeypress="handleExploreSearchEnter(event)">
         </div>
 
-        <div class="button-grid">
-            <button class="explore-btn" onclick="openExploreFeature('homeworkHelper')">Homework Helper</button>
-            <button class="explore-btn" onclick="openExploreFeature('careerRoadmap')">Career Roadmap</button>
-            <button class="explore-btn" onclick="openExploreFeature('conceptExplainer')">Concept Explainer</button>
-            <button class="explore-btn" onclick="openExploreFeature('studyPlanner')">Study Planner</button>
-            <button class="explore-btn" onclick="openExploreFeature('resourceLibrary')">Resource Library</button>
-            <button class="explore-btn" onclick="openExploreFeature('aiChatMentor')">AI Chat Mentor</button>
+        <div id="searchResults" class="search-results"></div>
+
+        <div class="button-grid" id="exploreButtonGrid">
+            <button class="explore-btn" onclick="openExploreFeature('homeworkHelper')" data-keywords="homework help math science english history assignment problem solving tutoring">Homework Helper</button>
+            <button class="explore-btn" onclick="openExploreFeature('careerRoadmap')" data-keywords="career path job future profession college university roadmap planning guidance counseling">Career Roadmap</button>
+            <button class="explore-btn" onclick="openExploreFeature('conceptExplainer')" data-keywords="explain concept understanding learning definition meaning tutorial lesson education">Concept Explainer</button>
+            <button class="explore-btn" onclick="openExploreFeature('studyPlanner')" data-keywords="study schedule plan organize time management calendar exam test preparation">Study Planner</button>
+            <button class="explore-btn" onclick="openExploreFeature('resourceLibrary')" data-keywords="resources books videos articles library materials content learning tools">Resource Library</button>
+            <button class="explore-btn" onclick="openExploreFeature('aiChatMentor')" data-keywords="chat ai mentor assistant help questions talk conversation support guide">AI Chat Mentor</button>
         </div>
     </article>
 
@@ -1605,6 +2001,158 @@
         </div>
     </div>
 
+    <!-- Quick Actions FAB -->
+    <div class="quick-actions-fab">
+        <button class="fab-button" onclick="toggleFABMenu()" aria-label="Quick actions">
+            ⚡
+        </button>
+        <div class="fab-menu" id="fabMenu">
+            <div class="fab-menu-item" onclick="openQuickFeature('studyTimer')">⏱️ Study Timer</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('quickNotes')">📝 Quick Notes</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('myProgress')">📊 My Progress</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('dailyGoals')">🎯 Daily Goals</div>
+        </div>
+    </div>
+
+    <!-- Study Timer Modal -->
+    <div id="studyTimer" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('studyTimer')">&times;</span>
+        <h3>Study Timer (Pomodoro)</h3>
+
+        <div class="quote-banner" id="motivationalQuote">
+            <div class="quote-text">"Success is the sum of small efforts repeated day in and day out."</div>
+            <div class="quote-author">- Robert Collier</div>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">25:00</div>
+
+        <div class="timer-controls">
+            <button class="timer-btn start" onclick="startTimer()">Start</button>
+            <button class="timer-btn pause" onclick="pauseTimer()">Pause</button>
+            <button class="timer-btn reset" onclick="resetTimer()">Reset</button>
+        </div>
+
+        <div class="setting-item">
+            <label>Timer Mode</label>
+            <select class="setting-select" id="timerMode" onchange="changeTimerMode()">
+                <option value="25" selected>Pomodoro (25 min)</option>
+                <option value="15">Short Session (15 min)</option>
+                <option value="45">Long Session (45 min)</option>
+                <option value="5">Break (5 min)</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <p><strong>Sessions Completed Today:</strong> <span id="sessionsCompleted">0</span> 🍅</p>
+        </div>
+    </div>
+
+    <!-- Quick Notes Modal -->
+    <div id="quickNotes" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('quickNotes')">&times;</span>
+        <h3>Quick Notes</h3>
+
+        <div class="form-group">
+            <textarea id="noteInput" class="form-textarea" rows="3" placeholder="Write a quick note..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="addNote()">Add Note</button>
+
+        <div class="notes-container" id="notesContainer">
+            <!-- Notes will be added here dynamically -->
+        </div>
+    </div>
+
+    <!-- My Progress Modal -->
+    <div id="myProgress" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('myProgress')">&times;</span>
+        <h3>My Learning Progress</h3>
+
+        <div class="streak-badge">
+            🔥 <span id="studyStreak">0</span> Day Study Streak!
+        </div>
+
+        <div class="progress-section">
+            <h4>This Week's Activity</h4>
+            <div class="progress-stat">
+                <span>Study Sessions</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="sessionsProgress" style="width: 0%"></div>
+                </div>
+                <span id="sessionsCount">0/10</span>
+            </div>
+            <div class="progress-stat">
+                <span>Homework Completed</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="homeworkProgress" style="width: 0%"></div>
+                </div>
+                <span id="homeworkCount">0/5</span>
+            </div>
+            <div class="progress-stat">
+                <span>Learning Hours</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="hoursProgress" style="width: 0%"></div>
+                </div>
+                <span id="hoursCount">0/20h</span>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <h4>Achievements</h4>
+            <div class="achievement-grid">
+                <div class="achievement-badge unlocked" title="First Step: Complete your first study session">
+                    <div class="achievement-icon">🎓</div>
+                    <div class="achievement-name">First Step</div>
+                </div>
+                <div class="achievement-badge" id="streakAchievement" title="Week Warrior: 7 day study streak">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-name">Week Warrior</div>
+                </div>
+                <div class="achievement-badge" id="hwAchievement" title="Homework Hero: Complete 10 assignments">
+                    <div class="achievement-icon">📚</div>
+                    <div class="achievement-name">Homework Hero</div>
+                </div>
+                <div class="achievement-badge" id="hourAchievement" title="Study Master: 50 hours of learning">
+                    <div class="achievement-icon">⏰</div>
+                    <div class="achievement-name">Study Master</div>
+                </div>
+                <div class="achievement-badge" id="careerAchievement" title="Career Planner: Create a career roadmap">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-name">Career Planner</div>
+                </div>
+                <div class="achievement-badge" id="socialAchievement" title="Social Learner: Chat with AI Mentor 20 times">
+                    <div class="achievement-icon">💬</div>
+                    <div class="achievement-name">Social Learner</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Goals Modal -->
+    <div id="dailyGoals" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('dailyGoals')">&times;</span>
+        <h3>Daily Goals</h3>
+
+        <div class="form-group">
+            <input type="text" id="goalInput" class="form-input" placeholder="Add a new goal...">
+        </div>
+        <button class="submit-btn" onclick="addGoal()">Add Goal</button>
+
+        <div class="setting-item">
+            <h4>Today's Goals</h4>
+            <div id="goalsContainer">
+                <!-- Goals will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="progress-stat" style="margin-top: 20px;">
+            <span><strong>Completion:</strong></span>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="goalsProgress" style="width: 0%"></div>
+            </div>
+            <span id="goalsPercentage">0%</span>
+        </div>
+    </div>
+
     <script>
         function openTab(id) {
             closeTabs();
@@ -2032,6 +2580,145 @@
         // EXPLORE FEATURE FUNCTIONS
         // ============================================
 
+        // Search functionality
+        const featureDescriptions = {
+            homeworkHelper: {
+                title: 'Homework Helper',
+                description: 'Get instant help with homework across all subjects including math, science, english, and more.',
+                icon: '📚'
+            },
+            careerRoadmap: {
+                title: 'Career Roadmap',
+                description: 'Discover your ideal career path and get personalized guidance for your future profession.',
+                icon: '🎯'
+            },
+            conceptExplainer: {
+                title: 'Concept Explainer',
+                description: 'Understand complex concepts with simple explanations and real-world examples.',
+                icon: '💡'
+            },
+            studyPlanner: {
+                title: 'Study Planner',
+                description: 'Create personalized study schedules and organize your time for exams and tests.',
+                icon: '📅'
+            },
+            resourceLibrary: {
+                title: 'Resource Library',
+                description: 'Access curated educational resources including videos, articles, and study materials.',
+                icon: '📖'
+            },
+            aiChatMentor: {
+                title: 'AI Chat Mentor',
+                description: 'Chat with an AI assistant for instant help, support, and academic guidance.',
+                icon: '🤖'
+            }
+        };
+
+        function searchExploreFeatures() {
+            const searchInput = document.getElementById('exploreSearch');
+            const searchResults = document.getElementById('searchResults');
+            const buttonGrid = document.getElementById('exploreButtonGrid');
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query === '') {
+                searchResults.classList.remove('active');
+                searchResults.innerHTML = '';
+                buttonGrid.style.display = 'grid';
+                return;
+            }
+
+            // Hide button grid when searching
+            buttonGrid.style.display = 'none';
+            searchResults.classList.add('active');
+
+            // Search through all buttons
+            const buttons = document.querySelectorAll('.explore-btn');
+            const matches = [];
+
+            buttons.forEach(button => {
+                const buttonText = button.textContent.toLowerCase();
+                const keywords = button.getAttribute('data-keywords').toLowerCase();
+                const featureId = button.getAttribute('onclick').match(/'([^']+)'/)[1];
+                const description = featureDescriptions[featureId].description.toLowerCase();
+
+                if (buttonText.includes(query) || keywords.includes(query) || description.includes(query)) {
+                    matches.push({
+                        id: featureId,
+                        title: featureDescriptions[featureId].title,
+                        description: featureDescriptions[featureId].description,
+                        icon: featureDescriptions[featureId].icon,
+                        relevance: calculateRelevance(query, buttonText, keywords, description)
+                    });
+                }
+            });
+
+            // Sort by relevance
+            matches.sort((a, b) => b.relevance - a.relevance);
+
+            // Display results
+            if (matches.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <p>No features found matching "${query}"</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Try searching for: homework, career, study, resources, chat, or explain</p>
+                    </div>
+                `;
+            } else {
+                searchResults.innerHTML = matches.map(match => `
+                    <div class="search-result-item" onclick="openExploreFeatureFromSearch('${match.id}')">
+                        <h4>${match.icon} ${highlightMatch(match.title, query)}</h4>
+                        <p>${highlightMatch(match.description, query)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function calculateRelevance(query, title, keywords, description) {
+            let score = 0;
+            if (title.includes(query)) score += 10;
+            if (title.startsWith(query)) score += 5;
+            if (keywords.includes(query)) score += 5;
+            if (description.includes(query)) score += 2;
+
+            // Count word matches
+            const queryWords = query.split(' ');
+            queryWords.forEach(word => {
+                if (word.length > 2) {
+                    if (title.includes(word)) score += 3;
+                    if (keywords.includes(word)) score += 2;
+                }
+            });
+
+            return score;
+        }
+
+        function highlightMatch(text, query) {
+            if (!query) return text;
+
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function openExploreFeatureFromSearch(featureId) {
+            // Clear search
+            document.getElementById('exploreSearch').value = '';
+            document.getElementById('searchResults').classList.remove('active');
+            document.getElementById('searchResults').innerHTML = '';
+            document.getElementById('exploreButtonGrid').style.display = 'grid';
+
+            // Open feature
+            openExploreFeature(featureId);
+        }
+
+        function handleExploreSearchEnter(event) {
+            if (event.key === 'Enter') {
+                const searchResults = document.querySelectorAll('.search-result-item');
+                if (searchResults.length > 0) {
+                    searchResults[0].click();
+                }
+            }
+        }
+
         function openExploreFeature(featureId) {
             // Close the explore modal
             closeTabs();
@@ -2331,7 +3018,358 @@
                     }
                 });
             });
+
+            // Load saved data on page load
+            loadProgress();
+            loadNotes();
+            loadGoals();
+            updateMotivationalQuote();
         });
+
+        // ============================================
+        // QUICK ACTIONS FAB
+        // ============================================
+
+        function toggleFABMenu() {
+            const fabMenu = document.getElementById('fabMenu');
+            fabMenu.classList.toggle('active');
+        }
+
+        function openQuickFeature(featureId) {
+            toggleFABMenu();
+            openSettingsModal(featureId);
+        }
+
+        // Close FAB menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const fabContainer = document.querySelector('.quick-actions-fab');
+            if (!fabContainer.contains(e.target)) {
+                document.getElementById('fabMenu').classList.remove('active');
+            }
+        });
+
+        // ============================================
+        // STUDY TIMER (POMODORO)
+        // ============================================
+
+        let timerInterval = null;
+        let timeRemaining = 25 * 60; // 25 minutes in seconds
+        let timerRunning = false;
+
+        function startTimer() {
+            if (timerRunning) return;
+
+            timerRunning = true;
+            timerInterval = setInterval(() => {
+                if (timeRemaining > 0) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                } else {
+                    completeSession();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            const mode = document.getElementById('timerMode').value;
+            timeRemaining = parseInt(mode) * 60;
+            updateTimerDisplay();
+        }
+
+        function changeTimerMode() {
+            resetTimer();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerDisplay').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function completeSession() {
+            pauseTimer();
+
+            // Increment sessions
+            let sessions = parseInt(localStorage.getItem('sessionsToday') || '0');
+            sessions++;
+            localStorage.setItem('sessionsToday', sessions);
+            document.getElementById('sessionsCompleted').textContent = sessions;
+
+            // Update progress
+            updateProgress('sessions', sessions);
+
+            // Show completion message
+            alert('🎉 Session complete! Great job! Take a short break.');
+
+            // Reset timer
+            resetTimer();
+            updateMotivationalQuote();
+        }
+
+        // ============================================
+        // QUICK NOTES
+        // ============================================
+
+        function addNote() {
+            const noteInput = document.getElementById('noteInput');
+            const noteText = noteInput.value.trim();
+
+            if (!noteText) return;
+
+            const note = {
+                id: Date.now(),
+                text: noteText,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Save to localStorage
+            let notes = JSON.parse(localStorage.getItem('quickNotes') || '[]');
+            notes.unshift(note);
+            localStorage.setItem('quickNotes', JSON.stringify(notes));
+
+            // Clear input
+            noteInput.value = '';
+
+            // Reload notes
+            loadNotes();
+        }
+
+        function loadNotes() {
+            const notes = JSON.parse(localStorage.getItem('quickNotes') || '[]');
+            const container = document.getElementById('notesContainer');
+
+            if (notes.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No notes yet. Add your first note above!</p>';
+                return;
+            }
+
+            container.innerHTML = notes.map(note => `
+                <div class="note-item">
+                    <button class="delete-note" onclick="deleteNote(${note.id})">×</button>
+                    <p>${note.text}</p>
+                    <div class="note-timestamp">${note.timestamp}</div>
+                </div>
+            `).join('');
+        }
+
+        function deleteNote(noteId) {
+            let notes = JSON.parse(localStorage.getItem('quickNotes') || '[]');
+            notes = notes.filter(note => note.id !== noteId);
+            localStorage.setItem('quickNotes', JSON.stringify(notes));
+            loadNotes();
+        }
+
+        // ============================================
+        // PROGRESS TRACKER
+        // ============================================
+
+        function updateProgress(type, value) {
+            const progress = JSON.parse(localStorage.getItem('userProgress') || '{"sessions": 0, "homework": 0, "hours": 0, "streak": 0}');
+
+            if (type === 'sessions') {
+                progress.sessions = Math.min(value, 10);
+            } else if (type === 'homework') {
+                progress.homework = Math.min(value, 5);
+            } else if (type === 'hours') {
+                progress.hours = Math.min(value, 20);
+            }
+
+            localStorage.setItem('userProgress', JSON.stringify(progress));
+            loadProgress();
+            checkAchievements();
+        }
+
+        function loadProgress() {
+            const progress = JSON.parse(localStorage.getItem('userProgress') || '{"sessions": 0, "homework": 0, "hours": 0, "streak": 1}');
+
+            // Update sessions
+            const sessionsPercent = (progress.sessions / 10) * 100;
+            document.getElementById('sessionsProgress').style.width = sessionsPercent + '%';
+            document.getElementById('sessionsCount').textContent = `${progress.sessions}/10`;
+
+            // Update homework
+            const homeworkPercent = (progress.homework / 5) * 100;
+            document.getElementById('homeworkProgress').style.width = homeworkPercent + '%';
+            document.getElementById('homeworkCount').textContent = `${progress.homework}/5`;
+
+            // Update hours
+            const hoursPercent = (progress.hours / 20) * 100;
+            document.getElementById('hoursProgress').style.width = hoursPercent + '%';
+            document.getElementById('hoursCount').textContent = `${progress.hours}/20h`;
+
+            // Update streak
+            document.getElementById('studyStreak').textContent = progress.streak || 1;
+
+            // Update timer sessions
+            const sessionsToday = parseInt(localStorage.getItem('sessionsToday') || '0');
+            if (document.getElementById('sessionsCompleted')) {
+                document.getElementById('sessionsCompleted').textContent = sessionsToday;
+            }
+        }
+
+        function checkAchievements() {
+            const progress = JSON.parse(localStorage.getItem('userProgress') || '{"sessions": 0, "homework": 0, "hours": 0, "streak": 0}');
+
+            // Week Warrior - 7 day streak
+            if (progress.streak >= 7) {
+                document.getElementById('streakAchievement').classList.add('unlocked');
+            }
+
+            // Homework Hero - 10 homework completed
+            if (progress.homework >= 10) {
+                document.getElementById('hwAchievement').classList.add('unlocked');
+            }
+
+            // Study Master - 50 hours
+            if (progress.hours >= 50) {
+                document.getElementById('hourAchievement').classList.add('unlocked');
+            }
+        }
+
+        // ============================================
+        // DAILY GOALS
+        // ============================================
+
+        function addGoal() {
+            const goalInput = document.getElementById('goalInput');
+            const goalText = goalInput.value.trim();
+
+            if (!goalText) return;
+
+            const goal = {
+                id: Date.now(),
+                text: goalText,
+                completed: false
+            };
+
+            let goals = JSON.parse(localStorage.getItem('dailyGoals') || '[]');
+            goals.push(goal);
+            localStorage.setItem('dailyGoals', JSON.stringify(goals));
+
+            goalInput.value = '';
+            loadGoals();
+        }
+
+        function loadGoals() {
+            const goals = JSON.parse(localStorage.getItem('dailyGoals') || '[]');
+            const container = document.getElementById('goalsContainer');
+
+            if (goals.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No goals set. Add your first goal above!</p>';
+                updateGoalProgress(0);
+                return;
+            }
+
+            container.innerHTML = goals.map(goal => `
+                <div class="goal-item">
+                    <input type="checkbox" class="goal-checkbox" ${goal.completed ? 'checked' : ''} onchange="toggleGoal(${goal.id})">
+                    <span class="goal-text ${goal.completed ? 'completed' : ''}">${goal.text}</span>
+                    <button class="delete-note" onclick="deleteGoal(${goal.id})" style="position: relative; top: 0; right: 0;">×</button>
+                </div>
+            `).join('');
+
+            // Calculate progress
+            const completed = goals.filter(g => g.completed).length;
+            const percentage = Math.round((completed / goals.length) * 100);
+            updateGoalProgress(percentage);
+        }
+
+        function toggleGoal(goalId) {
+            let goals = JSON.parse(localStorage.getItem('dailyGoals') || '[]');
+            const goal = goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = !goal.completed;
+                localStorage.setItem('dailyGoals', JSON.stringify(goals));
+                loadGoals();
+            }
+        }
+
+        function deleteGoal(goalId) {
+            let goals = JSON.parse(localStorage.getItem('dailyGoals') || '[]');
+            goals = goals.filter(g => g.id !== goalId);
+            localStorage.setItem('dailyGoals', JSON.stringify(goals));
+            loadGoals();
+        }
+
+        function updateGoalProgress(percentage) {
+            document.getElementById('goalsProgress').style.width = percentage + '%';
+            document.getElementById('goalsPercentage').textContent = percentage + '%';
+        }
+
+        // ============================================
+        // MOTIVATIONAL QUOTES
+        // ============================================
+
+        const motivationalQuotes = [
+            { text: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
+            { text: "The expert in anything was once a beginner.", author: "Helen Hayes" },
+            { text: "Education is the most powerful weapon you can use to change the world.", author: "Nelson Mandela" },
+            { text: "The beautiful thing about learning is that no one can take it away from you.", author: "B.B. King" },
+            { text: "Learning never exhausts the mind.", author: "Leonardo da Vinci" },
+            { text: "The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice.", author: "Brian Herbert" },
+            { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi" },
+            { text: "The more that you read, the more things you will know. The more that you learn, the more places you'll go.", author: "Dr. Seuss" },
+            { text: "Education is not preparation for life; education is life itself.", author: "John Dewey" },
+            { text: "Don't let what you cannot do interfere with what you can do.", author: "John Wooden" }
+        ];
+
+        function updateMotivationalQuote() {
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            const quoteElement = document.getElementById('motivationalQuote');
+            if (quoteElement) {
+                quoteElement.innerHTML = `
+                    <div class="quote-text">"${randomQuote.text}"</div>
+                    <div class="quote-author">- ${randomQuote.author}</div>
+                `;
+            }
+        }
+
+        // Track feature usage for achievements
+        function trackFeatureUsage(feature) {
+            const usage = JSON.parse(localStorage.getItem('featureUsage') || '{}');
+            usage[feature] = (usage[feature] || 0) + 1;
+            localStorage.setItem('featureUsage', JSON.stringify(usage));
+
+            // Check for achievements
+            if (feature === 'careerRoadmap' && usage[feature] >= 1) {
+                document.getElementById('careerAchievement').classList.add('unlocked');
+            }
+            if (feature === 'aiChatMentor' && usage[feature] >= 20) {
+                document.getElementById('socialAchievement').classList.add('unlocked');
+            }
+        }
+
+        // Update existing functions to track usage
+        const originalGenerateRoadmap = generateRoadmap;
+        generateRoadmap = function() {
+            trackFeatureUsage('careerRoadmap');
+            originalGenerateRoadmap();
+        };
+
+        const originalSendChatMessage = sendChatMessage;
+        sendChatMessage = function() {
+            trackFeatureUsage('aiChatMentor');
+            originalSendChatMessage();
+        };
+
+        const originalSubmitHomework = submitHomework;
+        submitHomework = function() {
+            const result = originalSubmitHomework();
+            if (result !== false) {
+                const progress = JSON.parse(localStorage.getItem('userProgress') || '{"homework": 0}');
+                updateProgress('homework', progress.homework + 1);
+            }
+        };
     </script>
 
 </body>
