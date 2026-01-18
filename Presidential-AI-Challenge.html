@@ -17,7 +17,7 @@
 
         body, html {
             height: 100%;
-            font-family: 'Space Mono', monospace;
+            font-family: 'Arial', sans-serif;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -30,7 +30,7 @@
             top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
             background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            animation: gradientShift 25s ease infinite;
             z-index: -1;
         }
 
@@ -743,6 +743,305 @@
         body.dark-mode .reset-btn:hover {
             background: #555;
         }
+
+        /* Feature Modal Styles */
+        .feature-modal {
+            max-width: 800px;
+        }
+
+        .feature-content {
+            margin-top: 20px;
+        }
+
+        .response-area {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .response-area.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark-mode .response-area {
+            background: #333;
+            color: #e0e0e0;
+        }
+
+        /* Career Roadmap Chips */
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .chip-label {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            border: 2px solid transparent;
+        }
+
+        .chip-label:hover {
+            background: #e0e0e0;
+        }
+
+        .chip-label input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .chip-label input[type="checkbox"]:checked + span,
+        .chip-label:has(input[type="checkbox"]:checked) {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        body.dark-mode .chip-label {
+            background: #444;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .chip-label:hover {
+            background: #555;
+        }
+
+        /* Resource Library Styles */
+        .resource-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .category-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, #764ba2 100%);
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .resource-list {
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .resource-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .resource-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-item h4 {
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .resource-item p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .resource-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .resource-link:hover {
+            color: #357abd;
+            text-decoration: underline;
+        }
+
+        body.dark-mode .resource-item {
+            background: #333;
+        }
+
+        body.dark-mode .resource-item p {
+            color: #aaa;
+        }
+
+        /* Chat Styles */
+        .chat-container {
+            margin-top: 20px;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .bot-message {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .user-message {
+            background: #f1f8e9;
+            border-left: 4px solid #8bc34a;
+            text-align: right;
+        }
+
+        .chat-message strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-send-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        body.dark-mode .chat-messages {
+            background: #2a2a2a;
+        }
+
+        body.dark-mode .bot-message {
+            background: #1e3a5f;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .user-message {
+            background: #2d4a2c;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .chat-input {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        /* Scrollbar Styling */
+        .chat-messages::-webkit-scrollbar,
+        .resource-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track,
+        .resource-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb,
+        .resource-list::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover,
+        .resource-list::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        body.dark-mode .chat-messages::-webkit-scrollbar-track,
+        body.dark-mode .resource-list::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+
+        body.dark-mode .chat-messages::-webkit-scrollbar-thumb,
+        body.dark-mode .resource-list::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .resource-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-chips {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
@@ -814,12 +1113,236 @@
         </div>
 
         <div class="button-grid">
-            <button class="explore-btn">Homework Helper</button>
-            <button class="explore-btn">Career Roadmap</button>
-            <button class="explore-btn">Concept Explainer</button>
-            <button class="explore-btn">Study Planner</button>
-            <button class="explore-btn">Resource Library</button>
-            <button class="explore-btn">AI Chat Assistant</button>
+            <button class="explore-btn" onclick="openExploreFeature('homeworkHelper')">Homework Helper</button>
+            <button class="explore-btn" onclick="openExploreFeature('careerRoadmap')">Career Roadmap</button>
+            <button class="explore-btn" onclick="openExploreFeature('conceptExplainer')">Concept Explainer</button>
+            <button class="explore-btn" onclick="openExploreFeature('studyPlanner')">Study Planner</button>
+            <button class="explore-btn" onclick="openExploreFeature('resourceLibrary')">Resource Library</button>
+            <button class="explore-btn" onclick="openExploreFeature('aiChatMentor')">AI Chat Mentor</button>
+        </div>
+    </article>
+
+    <!-- Homework Helper Modal -->
+    <article id="homeworkHelper" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('homeworkHelper')">&times;</span>
+        <h2>📚 Homework Helper</h2>
+        <hr><br>
+        <p>Get instant help with your homework across all subjects. Upload a problem or type your question below.</p>
+
+        <div class="feature-content">
+            <div class="form-group">
+                <label for="hwSubject">Subject</label>
+                <select id="hwSubject" class="form-input">
+                    <option value="">Select a subject</option>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science</option>
+                    <option value="english">English</option>
+                    <option value="history">History</option>
+                    <option value="language">Foreign Language</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hwGrade">Grade Level</label>
+                <select id="hwGrade" class="form-input">
+                    <option value="">Select grade level</option>
+                    <option value="elementary">Elementary (K-5)</option>
+                    <option value="middle">Middle School (6-8)</option>
+                    <option value="high">High School (9-12)</option>
+                    <option value="college">College</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hwQuestion">Your Question</label>
+                <textarea id="hwQuestion" class="form-textarea" rows="5" placeholder="Describe your homework problem in detail..."></textarea>
+            </div>
+
+            <button class="submit-btn" onclick="submitHomework()">Get Help</button>
+            <div id="hwResponse" class="response-area"></div>
+        </div>
+    </article>
+
+    <!-- Career Roadmap Modal -->
+    <article id="careerRoadmap" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('careerRoadmap')">&times;</span>
+        <h2>🎯 Career Roadmap</h2>
+        <hr><br>
+        <p>Discover your ideal career path and get a personalized roadmap to achieve your goals.</p>
+
+        <div class="feature-content">
+            <div class="form-group">
+                <label for="careerInterest">What are you interested in?</label>
+                <select id="careerInterest" class="form-input">
+                    <option value="">Select a field</option>
+                    <option value="technology">Technology & Engineering</option>
+                    <option value="healthcare">Healthcare & Medicine</option>
+                    <option value="business">Business & Finance</option>
+                    <option value="arts">Arts & Design</option>
+                    <option value="science">Science & Research</option>
+                    <option value="education">Education</option>
+                    <option value="law">Law & Public Service</option>
+                    <option value="other">Other/Unsure</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="careerSkills">Your Top Skills (select up to 3)</label>
+                <div class="skill-chips">
+                    <label class="chip-label"><input type="checkbox" name="skills" value="analytical"> Analytical Thinking</label>
+                    <label class="chip-label"><input type="checkbox" name="skills" value="creative"> Creative Problem Solving</label>
+                    <label class="chip-label"><input type="checkbox" name="skills" value="communication"> Communication</label>
+                    <label class="chip-label"><input type="checkbox" name="skills" value="leadership"> Leadership</label>
+                    <label class="chip-label"><input type="checkbox" name="skills" value="technical"> Technical Skills</label>
+                    <label class="chip-label"><input type="checkbox" name="skills" value="teamwork"> Teamwork</label>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="generateRoadmap()">Create My Roadmap</button>
+            <div id="roadmapResponse" class="response-area"></div>
+        </div>
+    </article>
+
+    <!-- Concept Explainer Modal -->
+    <article id="conceptExplainer" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('conceptExplainer')">&times;</span>
+        <h2>💡 Concept Explainer</h2>
+        <hr><br>
+        <p>Struggling to understand a concept? We'll break it down in simple terms with examples.</p>
+
+        <div class="feature-content">
+            <div class="form-group">
+                <label for="conceptTopic">What concept do you want to understand?</label>
+                <input type="text" id="conceptTopic" class="form-input" placeholder="e.g., Photosynthesis, Quadratic Equations, Shakespeare's themes...">
+            </div>
+
+            <div class="form-group">
+                <label for="explanationLevel">Explanation Level</label>
+                <select id="explanationLevel" class="form-input">
+                    <option value="simple">Simple (like I'm 10)</option>
+                    <option value="moderate" selected>Moderate (standard)</option>
+                    <option value="advanced">Advanced (detailed)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeExamples">
+                    <span>Include real-world examples</span>
+                </label>
+            </div>
+
+            <button class="submit-btn" onclick="explainConcept()">Explain It</button>
+            <div id="conceptResponse" class="response-area"></div>
+        </div>
+    </article>
+
+    <!-- Study Planner Modal -->
+    <article id="studyPlanner" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('studyPlanner')">&times;</span>
+        <h2>📅 Study Planner</h2>
+        <hr><br>
+        <p>Create a personalized study schedule that fits your goals and lifestyle.</p>
+
+        <div class="feature-content">
+            <div class="form-group">
+                <label for="studyGoal">What are you studying for?</label>
+                <input type="text" id="studyGoal" class="form-input" placeholder="e.g., Final exams, SAT, AP Biology test...">
+            </div>
+
+            <div class="form-group">
+                <label for="studyDate">Target Date</label>
+                <input type="date" id="studyDate" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label for="studyHours">Hours available per week</label>
+                <select id="studyHours" class="form-input">
+                    <option value="5">5 hours</option>
+                    <option value="10" selected>10 hours</option>
+                    <option value="15">15 hours</option>
+                    <option value="20">20 hours</option>
+                    <option value="25">25+ hours</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="studySubjects">Subjects to study (comma-separated)</label>
+                <input type="text" id="studySubjects" class="form-input" placeholder="e.g., Math, Biology, History">
+            </div>
+
+            <button class="submit-btn" onclick="createStudyPlan()">Generate Study Plan</button>
+            <div id="planResponse" class="response-area"></div>
+        </div>
+    </article>
+
+    <!-- Resource Library Modal -->
+    <article id="resourceLibrary" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('resourceLibrary')">&times;</span>
+        <h2>📖 Resource Library</h2>
+        <hr><br>
+        <p>Access curated learning resources, video tutorials, practice problems, and study guides.</p>
+
+        <div class="feature-content">
+            <div class="search-container">
+                <input type="text" id="resourceSearch" class="search-bar" placeholder="Search for resources...">
+            </div>
+
+            <div class="form-group">
+                <label>Browse by Category</label>
+                <div class="resource-categories">
+                    <button class="category-btn" onclick="filterResources('videos')">📹 Videos</button>
+                    <button class="category-btn" onclick="filterResources('articles')">📄 Articles</button>
+                    <button class="category-btn" onclick="filterResources('practice')">✍️ Practice</button>
+                    <button class="category-btn" onclick="filterResources('guides')">📚 Study Guides</button>
+                </div>
+            </div>
+
+            <div id="resourceList" class="resource-list">
+                <div class="resource-item">
+                    <h4>📹 Khan Academy - Calculus Fundamentals</h4>
+                    <p>Comprehensive video series covering calculus basics to advanced topics.</p>
+                    <a href="https://www.khanacademy.org/math/calculus-1" target="_blank" class="resource-link">View Resource →</a>
+                </div>
+                <div class="resource-item">
+                    <h4>📄 NASA - Science Learning Center</h4>
+                    <p>Interactive articles and simulations for physics and astronomy.</p>
+                    <a href="https://science.nasa.gov/" target="_blank" class="resource-link">View Resource →</a>
+                </div>
+                <div class="resource-item">
+                    <h4>✍️ Purdue OWL - Writing Resources</h4>
+                    <p>Grammar, citation guides, and essay writing tips.</p>
+                    <a href="https://owl.purdue.edu/" target="_blank" class="resource-link">View Resource →</a>
+                </div>
+                <div class="resource-item">
+                    <h4>📚 Quizlet - Study Sets & Flashcards</h4>
+                    <p>Millions of study sets created by students worldwide.</p>
+                    <a href="https://quizlet.com/" target="_blank" class="resource-link">View Resource →</a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- AI Chat Mentor Modal -->
+    <article id="aiChatMentor" class="article-card feature-modal">
+        <span class="close-btn" onclick="closeExploreFeature('aiChatMentor')">&times;</span>
+        <h2>🤖 AI Chat Mentor</h2>
+        <hr><br>
+        <p>Chat with your AI study companion for instant help, motivation, and guidance.</p>
+
+        <div class="feature-content">
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message bot-message">
+                        <strong>AI Mentor:</strong> Hello! I'm your AI study companion. How can I help you today? You can ask me about any subject, study tips, or just chat about your academic goals!
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                    <button class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+                </div>
+            </div>
         </div>
     </article>
 
@@ -827,7 +1350,7 @@
         <span class="close-btn" onclick="closeTabs()">&times;</span>
         <h2>Contact Us</h2>
         <hr><br>
-        <p>Have any questions, issues, or feedback? We'd love to hear from you!</p>
+        <p>Have a question, issue, or feedback? We'd love to hear from you!</p>
 
         <form id="contactForm" class="contact-form">
             <div class="form-group">
@@ -1059,7 +1582,7 @@
 
         <div class="setting-item">
             <h4>Getting Started</h4>
-            <p>Welcome to Stratosphere! Use the navigation menu to explore all the different features like homework help, career planning, and study resources.</p>
+            <p>Welcome to Stratosphere! Use the navigation menu to explore different features like homework help, career planning, and study resources.</p>
         </div>
 
         <div class="setting-item">
@@ -1502,6 +2025,311 @@
                     modal.classList.remove('active');
                     document.body.classList.remove('blur');
                 }
+            });
+        });
+
+        // ============================================
+        // EXPLORE FEATURE FUNCTIONS
+        // ============================================
+
+        function openExploreFeature(featureId) {
+            // Close the explore modal
+            closeTabs();
+            // Open the specific feature modal
+            setTimeout(() => {
+                document.getElementById(featureId).classList.add('active');
+                document.body.classList.add('blur');
+            }, 100);
+        }
+
+        function closeExploreFeature(featureId) {
+            document.getElementById(featureId).classList.remove('active');
+            document.body.classList.remove('blur');
+        }
+
+        // Homework Helper
+        function submitHomework() {
+            const subject = document.getElementById('hwSubject').value;
+            const grade = document.getElementById('hwGrade').value;
+            const question = document.getElementById('hwQuestion').value;
+            const responseArea = document.getElementById('hwResponse');
+
+            if (!subject || !grade || !question) {
+                responseArea.innerHTML = '<p style="color: #e74c3c;"><strong>Please fill in all fields.</strong></p>';
+                responseArea.classList.add('active');
+                return;
+            }
+
+            // Simulate AI response
+            const responses = {
+                math: `<h4>Solution Approach:</h4>
+                    <p>Let me help you with this ${subject} problem. Here's a step-by-step approach:</p>
+                    <ol>
+                        <li>First, identify the key information and what you're solving for</li>
+                        <li>Choose the appropriate formula or method</li>
+                        <li>Show your work step-by-step</li>
+                        <li>Check your answer by substituting back</li>
+                    </ol>
+                    <p><strong>Tip:</strong> Always write down what you know and what you need to find!</p>`,
+                science: `<h4>Scientific Method:</h4>
+                    <p>Great question! Let's explore this ${subject} concept:</p>
+                    <ul>
+                        <li>Start with understanding the basic principles</li>
+                        <li>Look at real-world examples</li>
+                        <li>Break down complex processes into simple steps</li>
+                        <li>Use diagrams to visualize the concept</li>
+                    </ul>
+                    <p><strong>Remember:</strong> Science is all about observation and asking "why?"</p>`,
+                default: `<h4>Study Guide:</h4>
+                    <p>I can help with your ${subject} question! Here's a structured approach:</p>
+                    <ul>
+                        <li>Break down the problem into smaller parts</li>
+                        <li>Research each component thoroughly</li>
+                        <li>Connect concepts to things you already know</li>
+                        <li>Practice with similar examples</li>
+                    </ul>
+                    <p><strong>Need more help?</strong> Try the Concept Explainer or chat with the AI Mentor!</p>`
+            };
+
+            responseArea.innerHTML = responses[subject] || responses.default;
+            responseArea.classList.add('active');
+        }
+
+        // Career Roadmap
+        function generateRoadmap() {
+            const interest = document.getElementById('careerInterest').value;
+            const selectedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked'))
+                .map(cb => cb.value);
+            const responseArea = document.getElementById('roadmapResponse');
+
+            if (!interest || selectedSkills.length === 0) {
+                responseArea.innerHTML = '<p style="color: #e74c3c;"><strong>Please select a field and at least one skill.</strong></p>';
+                responseArea.classList.add('active');
+                return;
+            }
+
+            const roadmaps = {
+                technology: `<h4>Career Path: Technology & Engineering</h4>
+                    <p><strong>Your Skills Match:</strong> ${selectedSkills.join(', ')}</p>
+                    <h5>Recommended Roadmap:</h5>
+                    <ol>
+                        <li><strong>High School (Now):</strong> Focus on Math, Computer Science, Physics</li>
+                        <li><strong>College:</strong> Computer Science, Software Engineering, or related degree</li>
+                        <li><strong>Skills to Develop:</strong> Programming (Python, JavaScript), Problem-solving, Design thinking</li>
+                        <li><strong>Certifications:</strong> AWS, Google Cloud, CompTIA</li>
+                        <li><strong>Career Options:</strong> Software Developer, Data Scientist, AI Engineer, Cybersecurity Analyst</li>
+                    </ol>
+                    <p><strong>Next Steps:</strong> Start learning to code on platforms like Codecademy or freeCodeCamp!</p>`,
+                healthcare: `<h4>Career Path: Healthcare & Medicine</h4>
+                    <p><strong>Your Skills Match:</strong> ${selectedSkills.join(', ')}</p>
+                    <h5>Recommended Roadmap:</h5>
+                    <ol>
+                        <li><strong>High School (Now):</strong> Excel in Biology, Chemistry, Math</li>
+                        <li><strong>College:</strong> Pre-med, Nursing, or Health Sciences degree</li>
+                        <li><strong>Skills to Develop:</strong> Empathy, Communication, Scientific thinking</li>
+                        <li><strong>Education Path:</strong> Medical school, Nursing program, or Allied health</li>
+                        <li><strong>Career Options:</strong> Physician, Nurse, Physical Therapist, Medical Researcher</li>
+                    </ol>
+                    <p><strong>Next Steps:</strong> Volunteer at hospitals or clinics to gain experience!</p>`,
+                default: `<h4>Your Personalized Career Roadmap</h4>
+                    <p><strong>Your Skills Match:</strong> ${selectedSkills.join(', ')}</p>
+                    <h5>General Career Development Path:</h5>
+                    <ol>
+                        <li><strong>Explore:</strong> Research different careers in ${interest}</li>
+                        <li><strong>Education:</strong> Identify required degrees and certifications</li>
+                        <li><strong>Experience:</strong> Seek internships, volunteer work, or entry-level positions</li>
+                        <li><strong>Network:</strong> Connect with professionals in your field</li>
+                        <li><strong>Specialize:</strong> Develop unique expertise as you progress</li>
+                    </ol>
+                    <p><strong>Resources:</strong> Check out LinkedIn Learning, Coursera, and industry-specific forums!</p>`
+            };
+
+            responseArea.innerHTML = roadmaps[interest] || roadmaps.default;
+            responseArea.classList.add('active');
+        }
+
+        // Concept Explainer
+        function explainConcept() {
+            const topic = document.getElementById('conceptTopic').value;
+            const level = document.getElementById('explanationLevel').value;
+            const includeEx = document.getElementById('includeExamples').checked;
+            const responseArea = document.getElementById('conceptResponse');
+
+            if (!topic) {
+                responseArea.innerHTML = '<p style="color: #e74c3c;"><strong>Please enter a concept to explain.</strong></p>';
+                responseArea.classList.add('active');
+                return;
+            }
+
+            let explanation = `<h4>Understanding: ${topic}</h4>`;
+
+            if (level === 'simple') {
+                explanation += `<p><strong>Simple Explanation:</strong></p>
+                    <p>Let me break down <em>${topic}</em> in the simplest way possible. Think of it as...</p>
+                    <p>The basic idea is that it helps us understand [core concept]. It's like when you...</p>`;
+            } else if (level === 'advanced') {
+                explanation += `<p><strong>Advanced Analysis:</strong></p>
+                    <p>The concept of <em>${topic}</em> encompasses several interconnected principles:</p>
+                    <ul>
+                        <li>Theoretical framework and foundational principles</li>
+                        <li>Advanced applications and edge cases</li>
+                        <li>Relationship to related concepts and theories</li>
+                    </ul>`;
+            } else {
+                explanation += `<p><strong>Clear Explanation:</strong></p>
+                    <p><em>${topic}</em> is an important concept that...</p>
+                    <p>To understand it, remember these key points:</p>
+                    <ul>
+                        <li>The main purpose and function</li>
+                        <li>How it works step-by-step</li>
+                        <li>Why it's important to know</li>
+                    </ul>`;
+            }
+
+            if (includeEx) {
+                explanation += `<p><strong>Real-World Example:</strong></p>
+                    <p>Imagine you're at a coffee shop. This concept is like how...</p>
+                    <p>In everyday life, you encounter this when...</p>`;
+            }
+
+            explanation += `<p style="margin-top: 15px;"><strong>Want to learn more?</strong> Check out the Resource Library or ask follow-up questions in AI Chat Mentor!</p>`;
+
+            responseArea.innerHTML = explanation;
+            responseArea.classList.add('active');
+        }
+
+        // Study Planner
+        function createStudyPlan() {
+            const goal = document.getElementById('studyGoal').value;
+            const date = document.getElementById('studyDate').value;
+            const hours = document.getElementById('studyHours').value;
+            const subjects = document.getElementById('studySubjects').value;
+            const responseArea = document.getElementById('planResponse');
+
+            if (!goal || !date || !subjects) {
+                responseArea.innerHTML = '<p style="color: #e74c3c;"><strong>Please fill in all required fields.</strong></p>';
+                responseArea.classList.add('active');
+                return;
+            }
+
+            const targetDate = new Date(date);
+            const today = new Date();
+            const daysUntil = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
+            const subjectList = subjects.split(',').map(s => s.trim());
+
+            let plan = `<h4>Your Personalized Study Plan</h4>
+                <p><strong>Goal:</strong> ${goal}</p>
+                <p><strong>Time Remaining:</strong> ${daysUntil} days</p>
+                <p><strong>Weekly Study Time:</strong> ${hours} hours</p>
+                <hr>
+                <h5>Weekly Schedule:</h5>`;
+
+            subjectList.forEach((subject, index) => {
+                const hoursPerSubject = Math.floor(hours / subjectList.length);
+                plan += `<p><strong>${subject}:</strong> ${hoursPerSubject} hours/week</p>
+                    <ul>
+                        <li>Monday & Wednesday: Review core concepts (${Math.floor(hoursPerSubject/2)} hrs)</li>
+                        <li>Friday: Practice problems and review (${Math.ceil(hoursPerSubject/2)} hrs)</li>
+                    </ul>`;
+            });
+
+            plan += `<h5>Study Tips:</h5>
+                <ul>
+                    <li>Use the Pomodoro Technique: 25 min study, 5 min break</li>
+                    <li>Review material within 24 hours of learning</li>
+                    <li>Take practice tests weekly</li>
+                    <li>Join study groups or find a study buddy</li>
+                </ul>
+                <p><strong>Remember:</strong> Consistency is key! Stick to your schedule and adjust as needed.</p>`;
+
+            responseArea.innerHTML = plan;
+            responseArea.classList.add('active');
+        }
+
+        // Resource Library
+        function filterResources(category) {
+            const categoryMap = {
+                videos: ['📹 Khan Academy', '📹 Crash Course', '📹 TED-Ed'],
+                articles: ['📄 NASA', '📄 National Geographic', '📄 Stanford Encyclopedia'],
+                practice: ['✍️ Quizlet', '✍️ Brilliant', '✍️ Project Euler'],
+                guides: ['📚 SparkNotes', '📚 CliffsNotes', '📚 Study.com']
+            };
+
+            alert(`Showing ${category} resources! In a full version, this would filter to show: ${categoryMap[category]?.join(', ')}`);
+        }
+
+        // AI Chat Mentor
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const messagesContainer = document.getElementById('chatMessages');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user-message';
+            userMsg.innerHTML = `<strong>You:</strong> ${message}`;
+            messagesContainer.appendChild(userMsg);
+
+            // Clear input
+            input.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot-message';
+
+                const responses = [
+                    `That's a great question! Based on what you're asking about, I'd suggest breaking it down into smaller parts. Would you like me to explain the fundamentals first?`,
+                    `I understand what you're working on. Here's my advice: start with the basics and build up your understanding gradually. What specific part is confusing you?`,
+                    `Interesting! This reminds me of a concept we can explore together. Let me help you understand this step by step...`,
+                    `Good thinking! To master this, try practicing with different examples. Would you like some practice problems?`,
+                    `I can help with that! Remember, learning takes time. Let's work through this together. What's your biggest challenge right now?`
+                ];
+
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                botMsg.innerHTML = `<strong>AI Mentor:</strong> ${randomResponse}`;
+                messagesContainer.appendChild(botMsg);
+
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // Close explore features on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const featureModals = document.querySelectorAll('.feature-modal.active');
+                if (featureModals.length > 0) {
+                    featureModals.forEach(modal => {
+                        modal.classList.remove('active');
+                    });
+                    document.body.classList.remove('blur');
+                }
+            }
+        });
+
+        // Limit skill selection to 3
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillCheckboxes = document.querySelectorAll('input[name="skills"]');
+            skillCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedCount = document.querySelectorAll('input[name="skills"]:checked').length;
+                    if (checkedCount > 3) {
+                        this.checked = false;
+                        alert('Please select a maximum of 3 skills.');
+                    }
+                });
             });
         });
     </script>
