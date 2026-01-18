@@ -1436,6 +1436,238 @@
         body.dark-mode .goal-item {
             background: #333;
         }
+
+        /* Flashcard Styles */
+        .flashcard-display {
+            perspective: 1000px;
+            margin: 30px 0;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 300px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            position: relative;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        body.dark-mode .flashcard-front,
+        body.dark-mode .flashcard-back {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Quiz Styles */
+        .quiz-option {
+            background: #f9f9f9;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .quiz-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-left-color: #10b981;
+        }
+
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-left-color: #ef4444;
+        }
+
+        body.dark-mode .quiz-option {
+            background: #333;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .quiz-option:hover {
+            background: #3a3a3a;
+        }
+
+        /* Study Group Card */
+        .study-group-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .study-group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .study-group-card h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .study-group-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px 5px 5px 0;
+        }
+
+        body.dark-mode .study-group-card {
+            background: #333;
+        }
+
+        /* Vocabulary Card */
+        .vocab-card {
+            background: #fffacd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffd700;
+            position: relative;
+        }
+
+        .vocab-word {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .vocab-definition {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .vocab-example {
+            font-style: italic;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .vocab-card {
+            background: #4a4a2e;
+        }
+
+        body.dark-mode .vocab-word {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .vocab-definition,
+        body.dark-mode .vocab-example {
+            color: #aaa;
+        }
+
+        /* Calendar Event */
+        .calendar-event {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-type-exam {
+            border-left-color: #ef4444;
+        }
+
+        .event-type-assignment {
+            border-left-color: #f59e0b;
+        }
+
+        .event-type-study {
+            border-left-color: #10b981;
+        }
+
+        .event-info h4 {
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .event-time {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        body.dark-mode .calendar-event {
+            background: #333;
+        }
+
+        body.dark-mode .event-time {
+            color: #aaa;
+        }
+
+        /* Enhanced FAB Menu */
+        .fab-menu {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
     </style>
 </head>
 <body>
@@ -2011,6 +2243,11 @@
             <div class="fab-menu-item" onclick="openQuickFeature('quickNotes')">📝 Quick Notes</div>
             <div class="fab-menu-item" onclick="openQuickFeature('myProgress')">📊 My Progress</div>
             <div class="fab-menu-item" onclick="openQuickFeature('dailyGoals')">🎯 Daily Goals</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('flashcardsModal')">📇 Flashcards</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('quizGenerator')">🎯 Quiz Generator</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('vocabBuilder')">📖 Vocabulary</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('calendarModal')">📅 Calendar</div>
+            <div class="fab-menu-item" onclick="openQuickFeature('studyGroupFinder')">👥 Study Groups</div>
         </div>
     </div>
 
@@ -2150,6 +2387,218 @@
                 <div class="progress-bar-fill" id="goalsProgress" style="width: 0%"></div>
             </div>
             <span id="goalsPercentage">0%</span>
+        </div>
+    </div>
+
+    <!-- Flashcards Study System -->
+    <div id="flashcardsModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('flashcardsModal')">&times;</span>
+        <h3>📇 Flashcards Study System</h3>
+
+        <div id="flashcardCreator" class="setting-item">
+            <h4>Create New Flashcard</h4>
+            <div class="form-group">
+                <label for="flashcardFront">Front (Question)</label>
+                <textarea id="flashcardFront" class="form-textarea" rows="3" placeholder="Enter question..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="flashcardBack">Back (Answer)</label>
+                <textarea id="flashcardBack" class="form-textarea" rows="3" placeholder="Enter answer..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="flashcardCategory">Category</label>
+                <input type="text" id="flashcardCategory" class="form-input" placeholder="e.g., Math, Science, History">
+            </div>
+            <button class="submit-btn" onclick="createFlashcard()">Create Flashcard</button>
+        </div>
+
+        <div id="flashcardStudy" class="setting-item hidden">
+            <div class="flashcard-display">
+                <div class="flashcard" id="flashcardCard" onclick="flipFlashcard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p id="flashcardQuestion"></p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p id="flashcardAnswer"></p>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #999;">Click card to flip</p>
+            </div>
+            <div class="flashcard-controls" style="margin-top: 20px; text-align: center;">
+                <button class="timer-btn" style="background: #ef4444;" onclick="markFlashcard('hard')">Hard</button>
+                <button class="timer-btn" style="background: #f59e0b;" onclick="markFlashcard('medium')">Medium</button>
+                <button class="timer-btn" style="background: #10b981;" onclick="markFlashcard('easy')">Easy</button>
+            </div>
+            <p style="text-align: center; margin-top: 15px;">
+                <strong>Progress:</strong> <span id="flashcardProgress">0/0</span>
+            </p>
+        </div>
+
+        <div class="setting-item">
+            <button class="submit-btn" onclick="toggleFlashcardMode()">
+                <span id="flashcardModeBtn">Start Study Session</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quiz Generator -->
+    <div id="quizGenerator" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('quizGenerator')">&times;</span>
+        <h3>🎯 Quiz Generator</h3>
+
+        <div class="form-group">
+            <label for="quizTopic">Topic</label>
+            <input type="text" id="quizTopic" class="form-input" placeholder="e.g., World War 2, Calculus, Biology">
+        </div>
+
+        <div class="form-group">
+            <label for="quizDifficulty">Difficulty Level</label>
+            <select id="quizDifficulty" class="form-input">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quizQuestions">Number of Questions</label>
+            <select id="quizQuestions" class="form-input">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+            </select>
+        </div>
+
+        <button class="submit-btn" onclick="generateQuiz()">Generate Quiz</button>
+
+        <div id="quizContainer" class="hidden" style="margin-top: 25px;">
+            <div class="setting-item">
+                <h4 id="quizQuestion"></h4>
+                <div id="quizOptions" style="margin-top: 15px;"></div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="submit-btn" onclick="nextQuestion()">Next Question</button>
+                </div>
+                <p style="text-align: center; margin-top: 15px;">
+                    <strong>Question <span id="currentQuestionNum">1</span> of <span id="totalQuestions">10</span></strong>
+                </p>
+            </div>
+            <div id="quizResults" class="hidden response-area">
+                <h4>Quiz Complete!</h4>
+                <p style="font-size: 2rem; text-align: center; margin: 20px 0;">
+                    Score: <span id="quizScore">0</span>%
+                </p>
+                <p style="text-align: center;">
+                    You got <span id="correctAnswers">0</span> out of <span id="totalQuestionsResult">0</span> correct!
+                </p>
+                <button class="submit-btn" style="margin-top: 20px;" onclick="retakeQuiz()">Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Group Finder -->
+    <div id="studyGroupFinder" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('studyGroupFinder')">&times;</span>
+        <h3>👥 Study Group Finder</h3>
+
+        <div class="form-group">
+            <label for="studySubject">Subject</label>
+            <input type="text" id="studySubject" class="form-input" placeholder="What subject are you studying?">
+        </div>
+
+        <div class="form-group">
+            <label for="studyLevel">Level</label>
+            <select id="studyLevel" class="form-input">
+                <option value="high-school">High School</option>
+                <option value="undergraduate">Undergraduate</option>
+                <option value="graduate">Graduate</option>
+                <option value="professional">Professional</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="studyTime">Preferred Study Time</label>
+            <select id="studyTime" class="form-input">
+                <option value="morning">Morning (6AM-12PM)</option>
+                <option value="afternoon">Afternoon (12PM-6PM)</option>
+                <option value="evening" selected>Evening (6PM-12AM)</option>
+                <option value="flexible">Flexible</option>
+            </select>
+        </div>
+
+        <button class="submit-btn" onclick="findStudyGroups()">Find Study Groups</button>
+
+        <div id="studyGroupResults" class="response-area"></div>
+    </div>
+
+    <!-- Vocabulary Builder -->
+    <div id="vocabBuilder" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('vocabBuilder')">&times;</span>
+        <h3>📖 Vocabulary Builder</h3>
+
+        <div class="form-group">
+            <label for="vocabWord">Add New Word</label>
+            <input type="text" id="vocabWord" class="form-input" placeholder="Enter word...">
+        </div>
+
+        <div class="form-group">
+            <label for="vocabDefinition">Definition</label>
+            <textarea id="vocabDefinition" class="form-textarea" rows="3" placeholder="Enter definition..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="vocabExample">Example Sentence</label>
+            <input type="text" id="vocabExample" class="form-input" placeholder="Use the word in a sentence...">
+        </div>
+
+        <button class="submit-btn" onclick="addVocabWord()">Add Word</button>
+
+        <div class="setting-item" style="margin-top: 25px;">
+            <h4>Your Vocabulary List (<span id="vocabCount">0</span> words)</h4>
+            <div id="vocabList"></div>
+        </div>
+
+        <button class="submit-btn" style="margin-top: 20px;" onclick="startVocabQuiz()">Practice Vocabulary</button>
+    </div>
+
+    <!-- Calendar & Events -->
+    <div id="calendarModal" class="settings-modal">
+        <span class="close-btn" onclick="closeSettingsModal('calendarModal')">&times;</span>
+        <h3>📅 Study Calendar</h3>
+
+        <div class="form-group">
+            <label for="eventTitle">Event Title</label>
+            <input type="text" id="eventTitle" class="form-input" placeholder="e.g., Math Exam, Study Session">
+        </div>
+
+        <div class="form-group">
+            <label for="eventDate">Date</label>
+            <input type="date" id="eventDate" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="eventTime">Time</label>
+            <input type="time" id="eventTime" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="eventType">Event Type</label>
+            <select id="eventType" class="form-input">
+                <option value="exam">Exam</option>
+                <option value="assignment">Assignment Due</option>
+                <option value="study">Study Session</option>
+                <option value="class">Class</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <button class="submit-btn" onclick="addCalendarEvent()">Add Event</button>
+
+        <div class="setting-item" style="margin-top: 25px;">
+            <h4>Upcoming Events</h4>
+            <div id="eventsList"></div>
         </div>
     </div>
 
@@ -3370,6 +3819,419 @@
                 updateProgress('homework', progress.homework + 1);
             }
         };
+
+        // ============================================
+        // FLASHCARDS SYSTEM
+        // ============================================
+
+        let flashcards = [];
+        let currentFlashcardIndex = 0;
+        let studyMode = false;
+
+        function createFlashcard() {
+            const front = document.getElementById('flashcardFront').value.trim();
+            const back = document.getElementById('flashcardBack').value.trim();
+            const category = document.getElementById('flashcardCategory').value.trim() || 'General';
+
+            if (!front || !back) {
+                alert('Please fill in both question and answer!');
+                return;
+            }
+
+            const flashcard = {
+                id: Date.now(),
+                front,
+                back,
+                category,
+                difficulty: 'new',
+                reviews: 0
+            };
+
+            let allFlashcards = JSON.parse(localStorage.getItem('flashcards') || '[]');
+            allFlashcards.push(flashcard);
+            localStorage.setItem('flashcards', JSON.stringify(allFlashcards));
+
+            // Clear inputs
+            document.getElementById('flashcardFront').value = '';
+            document.getElementById('flashcardBack').value = '';
+            document.getElementById('flashcardCategory').value = '';
+
+            alert(`✅ Flashcard created! Total: ${allFlashcards.length}`);
+        }
+
+        function toggleFlashcardMode() {
+            studyMode = !studyMode;
+            const creator = document.getElementById('flashcardCreator');
+            const study = document.getElementById('flashcardStudy');
+            const btn = document.getElementById('flashcardModeBtn');
+
+            if (studyMode) {
+                flashcards = JSON.parse(localStorage.getItem('flashcards') || '[]');
+                if (flashcards.length === 0) {
+                    alert('Create some flashcards first!');
+                    studyMode = false;
+                    return;
+                }
+                creator.classList.add('hidden');
+                study.classList.remove('hidden');
+                btn.textContent = 'Back to Creator';
+                currentFlashcardIndex = 0;
+                showFlashcard();
+            } else {
+                creator.classList.remove('hidden');
+                study.classList.add('hidden');
+                btn.textContent = 'Start Study Session';
+            }
+        }
+
+        function showFlashcard() {
+            if (flashcards.length === 0) return;
+
+            const card = flashcards[currentFlashcardIndex];
+            document.getElementById('flashcardQuestion').textContent = card.front;
+            document.getElementById('flashcardAnswer').textContent = card.back;
+            document.getElementById('flashcardProgress').textContent = `${currentFlashcardIndex + 1}/${flashcards.length}`;
+            document.getElementById('flashcardCard').classList.remove('flipped');
+        }
+
+        function flipFlashcard() {
+            document.getElementById('flashcardCard').classList.toggle('flipped');
+        }
+
+        function markFlashcard(difficulty) {
+            flashcards[currentFlashcardIndex].difficulty = difficulty;
+            flashcards[currentFlashcardIndex].reviews++;
+
+            // Save progress
+            const allFlashcards = JSON.parse(localStorage.getItem('flashcards') || '[]');
+            const cardId = flashcards[currentFlashcardIndex].id;
+            const cardIndex = allFlashcards.findIndex(c => c.id === cardId);
+            if (cardIndex !== -1) {
+                allFlashcards[cardIndex] = flashcards[currentFlashcardIndex];
+                localStorage.setItem('flashcards', JSON.stringify(allFlashcards));
+            }
+
+            // Next card
+            currentFlashcardIndex++;
+            if (currentFlashcardIndex >= flashcards.length) {
+                alert('🎉 Study session complete! Great job!');
+                currentFlashcardIndex = 0;
+            }
+            showFlashcard();
+        }
+
+        // ============================================
+        // QUIZ GENERATOR
+        // ============================================
+
+        let currentQuiz = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function generateQuiz() {
+            const topic = document.getElementById('quizTopic').value.trim();
+            const difficulty = document.getElementById('quizDifficulty').value;
+            const numQuestions = parseInt(document.getElementById('quizQuestions').value);
+
+            if (!topic) {
+                alert('Please enter a topic!');
+                return;
+            }
+
+            // Generate sample quiz questions
+            currentQuiz = generateSampleQuestions(topic, difficulty, numQuestions);
+            currentQuizIndex = 0;
+            quizScore = 0;
+
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('totalQuestions').textContent = numQuestions;
+
+            showQuestion();
+        }
+
+        function generateSampleQuestions(topic, difficulty, count) {
+            const questions = [];
+            const templates = [
+                `What is the primary concept of ${topic}?`,
+                `Which of the following best describes ${topic}?`,
+                `In ${topic}, which principle is most important?`,
+                `What year/period is associated with ${topic}?`,
+                `Who is most famous for contributions to ${topic}?`
+            ];
+
+            for (let i = 0; i < count; i++) {
+                questions.push({
+                    question: templates[i % templates.length],
+                    options: [
+                        `Answer A related to ${topic}`,
+                        `Answer B related to ${topic}`,
+                        `Answer C related to ${topic}`,
+                        `Answer D related to ${topic}`
+                    ],
+                    correctAnswer: Math.floor(Math.random() * 4)
+                });
+            }
+            return questions;
+        }
+
+        function showQuestion() {
+            if (currentQuizIndex >= currentQuiz.length) {
+                showQuizResults();
+                return;
+            }
+
+            const q = currentQuiz[currentQuizIndex];
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('currentQuestionNum').textContent = currentQuizIndex + 1;
+
+            const optionsHtml = q.options.map((opt, idx) => `
+                <div class="quiz-option">
+                    <input type="radio" name="quizAnswer" value="${idx}" id="opt${idx}">
+                    <label for="opt${idx}">${opt}</label>
+                </div>
+            `).join('');
+
+            document.getElementById('quizOptions').innerHTML = optionsHtml;
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('input[name="quizAnswer"]:checked');
+            if (!selected) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            const answer = parseInt(selected.value);
+            const correct = currentQuiz[currentQuizIndex].correctAnswer;
+
+            if (answer === correct) {
+                quizScore++;
+            }
+
+            currentQuizIndex++;
+            showQuestion();
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizContainer').querySelector('.setting-item').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+
+            const percentage = Math.round((quizScore / currentQuiz.length) * 100);
+            document.getElementById('quizScore').textContent = percentage;
+            document.getElementById('correctAnswers').textContent = quizScore;
+            document.getElementById('totalQuestionsResult').textContent = currentQuiz.length;
+
+            // Update progress
+            const progress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+            updateProgress('hours', (progress.hours || 0) + 0.5);
+        }
+
+        function retakeQuiz() {
+            generateQuiz();
+        }
+
+        // ============================================
+        // STUDY GROUP FINDER
+        // ============================================
+
+        function findStudyGroups() {
+            const subject = document.getElementById('studySubject').value.trim();
+            const level = document.getElementById('studyLevel').value;
+            const time = document.getElementById('studyTime').value;
+
+            if (!subject) {
+                alert('Please enter a subject!');
+                return;
+            }
+
+            // Generate sample study groups
+            const groups = [
+                {
+                    name: `${subject} Study Group`,
+                    members: Math.floor(Math.random() * 10) + 3,
+                    level: level,
+                    time: time,
+                    description: `Collaborative group focused on mastering ${subject} concepts`
+                },
+                {
+                    name: `Advanced ${subject} Learners`,
+                    members: Math.floor(Math.random() * 8) + 5,
+                    level: level,
+                    time: time,
+                    description: `Deep dive sessions for advanced ${subject} topics`
+                },
+                {
+                    name: `${subject} Exam Prep`,
+                    members: Math.floor(Math.random() * 15) + 8,
+                    level: level,
+                    time: time,
+                    description: `Focused preparation for ${subject} exams and assessments`
+                }
+            ];
+
+            const resultsHtml = groups.map(group => `
+                <div class="study-group-card">
+                    <h4>${group.name}</h4>
+                    <p>${group.description}</p>
+                    <div>
+                        <span class="study-group-badge">👥 ${group.members} members</span>
+                        <span class="study-group-badge">📚 ${group.level}</span>
+                        <span class="study-group-badge">⏰ ${group.time}</span>
+                    </div>
+                    <button class="submit-btn" style="margin-top: 15px;" onclick="alert('Join request sent!')">Join Group</button>
+                </div>
+            `).join('');
+
+            const container = document.getElementById('studyGroupResults');
+            container.innerHTML = resultsHtml;
+            container.classList.add('active');
+        }
+
+        // ============================================
+        // VOCABULARY BUILDER
+        // ============================================
+
+        function addVocabWord() {
+            const word = document.getElementById('vocabWord').value.trim();
+            const definition = document.getElementById('vocabDefinition').value.trim();
+            const example = document.getElementById('vocabExample').value.trim();
+
+            if (!word || !definition) {
+                alert('Please enter both word and definition!');
+                return;
+            }
+
+            const vocabItem = {
+                id: Date.now(),
+                word,
+                definition,
+                example,
+                timestamp: new Date().toLocaleString()
+            };
+
+            let vocabList = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            vocabList.push(vocabItem);
+            localStorage.setItem('vocabulary', JSON.stringify(vocabList));
+
+            // Clear inputs
+            document.getElementById('vocabWord').value = '';
+            document.getElementById('vocabDefinition').value = '';
+            document.getElementById('vocabExample').value = '';
+
+            loadVocabulary();
+        }
+
+        function loadVocabulary() {
+            const vocabList = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            const container = document.getElementById('vocabList');
+            document.getElementById('vocabCount').textContent = vocabList.length;
+
+            if (vocabList.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No words yet. Add your first word above!</p>';
+                return;
+            }
+
+            container.innerHTML = vocabList.map(item => `
+                <div class="vocab-card">
+                    <button class="delete-note" onclick="deleteVocab(${item.id})">×</button>
+                    <div class="vocab-word">${item.word}</div>
+                    <div class="vocab-definition">${item.definition}</div>
+                    ${item.example ? `<div class="vocab-example">"${item.example}"</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function deleteVocab(id) {
+            let vocabList = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            vocabList = vocabList.filter(item => item.id !== id);
+            localStorage.setItem('vocabulary', JSON.stringify(vocabList));
+            loadVocabulary();
+        }
+
+        function startVocabQuiz() {
+            const vocabList = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            if (vocabList.length < 3) {
+                alert('Add at least 3 words to practice!');
+                return;
+            }
+            alert('🎯 Vocabulary quiz feature coming soon! You have ' + vocabList.length + ' words ready to practice.');
+        }
+
+        // ============================================
+        // CALENDAR & EVENTS
+        // ============================================
+
+        function addCalendarEvent() {
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const time = document.getElementById('eventTime').value;
+            const type = document.getElementById('eventType').value;
+
+            if (!title || !date || !time) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            const event = {
+                id: Date.now(),
+                title,
+                date,
+                time,
+                type,
+                datetime: new Date(`${date}T${time}`)
+            };
+
+            let events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            events.push(event);
+            events.sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+            localStorage.setItem('calendarEvents', JSON.stringify(events));
+
+            // Clear inputs
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventTime').value = '';
+
+            loadCalendarEvents();
+        }
+
+        function loadCalendarEvents() {
+            const events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            const container = document.getElementById('eventsList');
+
+            if (events.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No events scheduled. Add your first event above!</p>';
+                return;
+            }
+
+            const now = new Date();
+            const upcomingEvents = events.filter(e => new Date(e.datetime) >= now);
+
+            container.innerHTML = upcomingEvents.map(event => `
+                <div class="calendar-event event-type-${event.type}">
+                    <div class="event-info">
+                        <h4>${event.title}</h4>
+                        <div class="event-time">
+                            📅 ${new Date(event.date).toLocaleDateString()} at ${event.time}
+                        </div>
+                    </div>
+                    <button class="delete-note" onclick="deleteEvent(${event.id})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteEvent(id) {
+            let events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            events = events.filter(e => e.id !== id);
+            localStorage.setItem('calendarEvents', JSON.stringify(events));
+            loadCalendarEvents();
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVocabulary();
+            loadCalendarEvents();
+        });
     </script>
 
 </body>
